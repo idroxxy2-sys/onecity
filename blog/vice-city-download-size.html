@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-9766125201390520">
+<meta name="google-site-verification" content="eIq_OuJPM_wE4KD1Ogi26hysCxtZZj5sZ2OTbDgO66A">
+<title>How much data does Vice City use in the browser? | QUENQQ</title>
+<meta name="description" content="Calculate your first load time and learn why the progress bar can reach 100% before the game starts.">
+<link rel="canonical" href="https://quenqq.com/blog/vice-city-download-size.html">
+<meta property="og:title" content="How much data does Vice City use in the browser?">
+<meta property="og:description" content="Calculate your first load time and learn why the progress bar can reach 100% before the game starts.">
+<meta property="og:image" content="https://quenqq.com/images/vice-city-banner.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://quenqq.com/blog/vice-city-download-size.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/logo.svg">
+<link rel="stylesheet" href="/css/editorial.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://quenqq.com/blog/vice-city-download-size.html","headline":"How much data does Vice City use in the browser?","description":"Calculate your first load time and learn why the progress bar can reach 100% before the game starts.","image":"https://quenqq.com/images/vice-city-banner.webp","dateModified":"2026-12-25","author":{"@type":"Organization","name":"QUENQQ","url":"https://quenqq.com/about.html"}}</script>
+<script defer src="/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><img src="/images/logo-wide.webp" alt="QUENQQ"></a>
+<a href="/">Home</a>
+<a href="/games/quenq-gta-vice-city/">Play</a>
+<a href="/blog/" aria-current="location">Guides</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+</nav></header>
+<main id="main">
+<article><a href="/blog/">All guides</a> / <span class="tag">Performance</span>
+<h1>How much data does Vice City use in the browser?</h1><p class="lede">Calculate your first load time and learn why the progress bar can reach 100% before the game starts.</p>
+<p class="meta">By <a href="/about.html">QUENQQ</a> · Published <time datetime="2026-12-25">25 December 2026</time></p>
+
+<p>On a 10 Mbps connection, the main Vice City files alone take about 1 minute 55 seconds to transfer under ideal conditions. A pause after that transfer can be normal. To decide whether to wait or retry, it helps to know which part of startup you are watching.</p>
+<div class="tool"><h2>Estimate your first load</h2><label for="speed">Download speed in Mbps</label> <input id="speed" value="10" type="number" min="0.1" max="10000" step="any" required><output id="time"></output><p>Enter your measured download speed. This calculator does not run a speed test or download the game.</p></div>
+<h2>What we counted</h2>
+<p>We added the byte sizes of the seven v6 data files and the WebAssembly module served by QUENQQ. The first six chunks are exactly 20 MiB each. The final chunk is smaller. Those uneven pieces explain why the last completed request can move the bar by less than you expect.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>File group</th><th>Bytes</th></tr></thead><tbody><tr><td>Data parts 00 to 05</td><td>125,829,120</td></tr><tr><td>Data part 06</td><td>9,525,991</td></tr><tr><td>WebAssembly</td><td>7,625,877</td></tr><tr><td><strong>Core total</strong></td><td><strong>142,980,988</strong></td></tr></tbody></table></div>
+<p>That is 142.98 decimal MB, or about 136.36 MiB. Multiply bytes by eight and divide by your speed in bits per second. At 5 Mbps the result rounds up to 229 seconds. At 25 Mbps it falls to 46 seconds. Both figures exclude scripts, page images, later audio requests and startup work. Compression, network interruptions and cached files change the actual transfer.</p>
+<h2>Why 100% can still mean “starting”</h2>
+<p>The bar counts the data chunks, including any pieces read from the local cache. Once they arrive, the loader joins the pieces, opens the local save database and prepares the game. The browser still needs to load and run WebAssembly. A faster internet plan can shorten the transfer while leaving that last pause unchanged.</p>
+<h2>Is a second visit cheaper?</h2>
+<p>Often, yes. The loader checks browser storage for each piece before fetching it. If six pieces survive and one 20 MiB piece is missing, that piece needs roughly 17 seconds at 10 Mbps. The rest of the page can still use data. Private browsing, storage pressure and changing profiles can all turn a return visit into a fresh download.</p>
+<h2>Before using a mobile hotspot</h2>
+<p>If you have only 150 MB left, the core files leave roughly 7 MB for everything else. That is too little margin to count on. Wait for Wi-Fi or check the device’s data counter before and after one short session. Avoid clearing site data to speed up a slow load. That can discard cached files and your saves together.</p>
+<p>Measurements come from the QUENQQ v6 file set. For details on reuse and units, see MDN on <a href="https://developer.mozilla.org/en-US/docs/Web/API/CacheStorage">CacheStorage</a> and NIST on <a href="https://physics.nist.gov/cuu/Units/binary.html">mebibytes</a>.</p>
+<p class="meta">Found a difference in your copy? <a href="/contact.html">Send a correction</a> with your version and the step that changed.</p></article>
+<h2>Read next</h2><div class="grid"><a class="card" href="/blog/gta-vice-city-not-loading-fix.html"><img loading="lazy" src="/images/blog/fix-errors.webp" alt=""><span class="tag">Troubleshooting</span><b>Vice City stopped loading. What should you try first?</b><span>Use the last thing you saw on screen to find the problem without risking saved progress.</span></a>
+<a class="card" href="/blog/vice-city-browser-saves.html"><span class="tag">Save data</span><b>Where did my Vice City save go?</b><span>Check browser storage, find the right profile and test a save without overwriting your last good slot.</span></a></div>
+</main>
+<footer><div class="foot"><strong>© 2026 QUENQQ</strong><a href="/about.html">Editorial policy</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/dmca.html">Copyright</a></div></footer>
+</body></html>

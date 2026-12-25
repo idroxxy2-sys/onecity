@@ -1,2 +1,5 @@
 # Local static assets are served directly from /vcsky/ and /assets/modules/
 # Do not proxy to dead third-party domains.
+/games/gta-vice-city/ /games/quenq-gta-vice-city/ 301!
+/games/gta-vice-city/index.html /games/quenq-gta-vice-city/ 301!
+/test-page.html / 301!

@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-  <title>VC Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex"><title>Vice City player</title>
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     body{background:#111;color:#fff;font-family:Arial;overflow:hidden;width:100vw;height:100vh}
-    #L{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;background:#111}
-    #L h1{font-size:1.8em;color:#ff2d95;margin-bottom:8px}
-    #L p{color:#aaa;margin-bottom:16px}
-    .bw{width:280px;height:6px;background:#333;border-radius:3px;overflow:hidden;margin-bottom:8px}
+    #L{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;background:linear-gradient(#0a0715b8,#0a0715eb),url(/images/vice-city-banner.webp) center/cover;text-align:center;padding:14px}
+    #L h1{font-size:1.8em;color:#ff8bc3;margin-bottom:8px}
+    #L p{color:#eee;margin-bottom:16px}
+    .bw{width:min(280px,85vw);height:6px;background:#333;border-radius:3px;overflow:hidden;margin-bottom:8px}
     .bf{width:0%;height:100%;background:#ff2d95;transition:width .3s}
-    #B{padding:14px 48px;font-size:1.1em;background:#ff2d95;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+    #B{padding:14px 48px;font-size:1.1em;background:#ff83bd;color:#160917;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
     .H{display:none!important}
     canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
   </style>
@@ -23,37 +23,89 @@
   data-state-scope-mode="0" data-state-scope-gun="0">
   <div id="L">
     <h1>GTA Vice City Online</h1>
-    <p id="S">Click Play to start</p>
-    <button id="B" onclick="go()">▶ PLAY GAME</button>
-    <div id="LU" class="H"><div class="bw"><div class="bf" id="bar"></div></div><div id="pct" style="color:#888;font-size:.85em">0%</div></div>
+    <p id="S" role="status">First load ~143 MB plus extras</p>
+    <button id="B">▶ PLAY GAME</button>
+    <div id="LU" class="H"><div class="bw"><div class="bf" id="bar"></div></div><div id="pct" aria-label="Download progress" style="color:#ddd;font-size:.85em">0%</div></div>
   </div>
   <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
   <div id="move" style="position:fixed;left:0;bottom:0;width:35vw;height:45vh;z-index:50;touch-action:none"></div>
   <div id="look" style="position:fixed;right:0;bottom:0;width:35vw;height:45vh;z-index:50;touch-action:none"></div>
   <script>
-  var ok=false;
-  function go(){
-    if(ok)return;ok=true;
-    document.getElementById('B').classList.add('H');
-    document.getElementById('LU').classList.remove('H');
-    document.getElementById('S').textContent='Loading...';
-    window.VCSKY=window.VCSKY||{};
-    window.VCSKY.activeMods=[];
-    window.VCSKY.onProgress=function(p){document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%'};
-    window.VCSKY.onReady=function(){
-      document.getElementById('S').textContent='Starting...';
-      setTimeout(function(){document.getElementById('L').classList.add('H');if(window.VCSKY.launchGame)window.VCSKY.launchGame()},500);
-    };
-    ls('/game-engine/assets/js/GamepadEmulator.js',function(){
-      ls('/game-engine/assets/js/idbfs.js',function(){
-        ls('/game-engine/assets/js/game.js',function(){
-          if(window.VCSKY&&window.VCSKY.start)window.VCSKY.start();
-          else alert('Engine init failed');
-        });
+    const button = document.getElementById('B');
+    const statusText = document.getElementById('S');
+    const meter = document.getElementById('LU');
+    let state = 'idle';
+    let timeout;
+    function watchdog() {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => fail(new Error('Startup timed out')), 120000);
+    }
+    function fail(error) {
+      if (state !== 'loading') return;
+      state = 'failed';
+      clearTimeout(timeout);
+      window.onbeforeunload = null;
+      console.warn('Player startup failed', error);
+      statusText.textContent = 'Could not start. Check your connection and allow site storage.';
+      meter.classList.add('H');
+      button.textContent = 'Retry';
+      button.classList.remove('H');
+      button.focus();
+    }
+    function load(name) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/game-engine/assets/js/' + name + '.js';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.body.appendChild(script);
       });
-    });
-  }
-  function ls(u,c){var s=document.createElement('script');s.src=u;s.onload=c;s.onerror=function(){alert('Load failed: '+u)};document.body.appendChild(s)}
+    }
+    async function start() {
+      if (state === 'failed') {
+        location.replace(location.pathname + '?retry=' + Date.now());
+        return;
+      }
+      if (state !== 'idle') return;
+      state = 'loading';
+      watchdog();
+      button.classList.add('H');
+      meter.classList.remove('H');
+      statusText.textContent = 'Loading game files…';
+      window.VCSKY = {
+        activeMods: [],
+        onError: fail,
+        onProgress(percent) {
+          if (state !== 'loading') return;
+          watchdog();
+          document.getElementById('bar').style.width = percent + '%';
+          document.getElementById('pct').textContent = percent + '%';
+        },
+        onReady() {
+          if (state !== 'loading') return;
+          statusText.textContent = 'Starting engine…';
+          requestAnimationFrame(() => window.VCSKY.launchGame?.());
+        },
+        onStarted() {
+          if (state !== 'loading') return;
+          state = 'running';
+          clearTimeout(timeout);
+          document.getElementById('L').classList.add('H');
+          document.getElementById('canvas').focus();
+        }
+      };
+      try {
+        for (const name of ['GamepadEmulator','idbfs','game']) await load(name);
+        await window.VCSKY.start();
+      } catch (error) { fail(error); }
+    }
+    addEventListener('unhandledrejection', event => fail(event.reason));
+    addEventListener('error', event => fail(event.error));
+    button.onclick = start;
+    if (location.search.startsWith('?retry=')) {
+      history.replaceState(null, '', location.pathname);
+      start();
+    }
   </script>
 </body>
 </html>

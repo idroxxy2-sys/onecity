@@ -1,0 +1,82 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--pink:#ff70af;--mint:#6ee4d4;--line:#34313f;--soft:#bdbaca}
+body{margin:0;background:#100f16;color:#f8f6fc;font:17px/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--mint);text-underline-offset:4px}
+a:hover{color:white}
+:focus-visible{outline:3px solid #ffcb58;outline-offset:4px}
+header,footer{background:#17151f}
+header{border-bottom:1px solid var(--line)}
+nav,main,.foot{max-width:1136px;padding:0 24px;margin:auto}
+nav,.foot,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+nav{padding-block:15px}
+nav a,.foot a{color:inherit;font-size:.94rem;font-weight:600;text-decoration:none}
+.brand{margin-right:auto;display:flex}
+.brand img{width:112px;height:49px;object-fit:contain}
+nav a[aria-current],nav a:hover,.foot a:hover{color:var(--pink)}
+main{padding-block:40px 64px}
+.foot{padding-block:32px;color:var(--soft)}
+.foot strong{margin-right:auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,4.4vw,3.6rem);margin:12px 0 20px}
+h2{font-size:clamp(1.45rem,3vw,2rem);margin:2em 0 .6em}
+h3{font-size:1.25rem;margin:1.5em 0 .5em}
+p,li,td{color:#d3d0de}
+strong,summary{color:white}
+ol,ul{padding-left:1.35em}
+li+li{margin-top:.65em}
+.tag{color:var(--pink);font-size:.76rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.lede{font-size:1.2rem;max-width:64ch}
+.meta,small{font-size:.9rem;color:var(--soft)}
+.hero{border:1px solid #493446;border-radius:20px;padding:clamp(24px,5vw,64px);background:linear-gradient(90deg,#100d19 4%,#100d19 39%,#100f1600 73%),url(/images/vice-city-banner.webp) right center/auto 100% no-repeat,#100d19}
+.hero h1,.hero p{max-width:530px}
+.hero p{color:white}
+button,.cta,input,textarea{font:inherit;border-radius:9px;padding:11px 18px;border:1px solid #625c74}
+button,.cta{cursor:pointer;background:var(--pink);color:#200d19;font-weight:750;text-decoration:none;border:0;display:inline-block}
+button:hover,.cta:hover{background:#ff9dc9;color:#100f16}
+input,textarea{max-width:100%;background:#100f16;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin:24px 0}
+.card,.tool,details,aside{background:#1c1a26;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:white;overflow:hidden}
+.card:hover{border-color:var(--mint);background:#22202e}
+.card img{margin:-24px -24px 20px;width:calc(100% + 48px);aspect-ratio:2.25;object-fit:cover}
+.card b{font-size:1.35rem;line-height:1.28;margin:10px 0}
+.card span:last-child{font-size:1rem;color:var(--soft)}
+.card .tag{color:var(--mint)}
+article{max-width:780px;margin:auto}
+article img{width:100%;max-height:355px;object-fit:cover;border-radius:14px}
+article a{text-decoration:underline}
+.tool,aside,details{margin:20px 0}
+.tool{border-top:3px solid var(--mint)}
+.tool h2,aside h2,.tool h3{margin-top:0}
+output{display:block;white-space:pre-line;color:var(--mint);font-weight:600;margin-top:12px}
+summary{cursor:pointer;font-weight:bold}
+.scroll{overflow:auto;margin:22px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left}
+th,td{padding:12px;border-bottom:1px solid var(--line);min-width:110px}
+th{background:#242231}
+code,.code-badge{color:var(--pink);font-weight:700}
+.player{background:#08080b;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+iframe{border:0;width:100%;aspect-ratio:16/9;min-height:250px;max-height:74vh;display:block}
+.player .row{padding:10px 16px;gap:10px}
+.player button{font-size:.92rem;padding:10px 15px}
+#share-btn{background:#353144;color:white}
+.expanded{position:fixed;inset:0;z-index:5;height:100dvh;border-radius:0}
+.expanded iframe{flex:1;min-height:0;max-height:none;aspect-ratio:auto}
+body:has(.expanded){overflow:hidden}
+.skip{position:absolute;top:-100px;background:black;padding:8px}
+.skip:focus{top:0}
+[hidden]{display:none!important}
+@media(max-width:620px){
+nav,.foot,.row{gap:12px}
+nav,main,.foot{padding-inline:16px}
+nav a{font-size:.84rem}
+.brand img{width:78px;height:34px}
+main{padding-block:24px}
+.hero{padding:156px 18px 22px;background:linear-gradient(0deg,#100d19 40%,#100d19 62%,transparent 80%),url(/images/vice-city-banner.webp) center top/auto 48% no-repeat}
+.tool,aside,details{padding:16px}
+.player:not(.expanded){margin-inline:-12px}
+body{font-size:16px}
+}
+
+@media(min-width:1100px){.hero{background-position:center,calc(100% + 78px) center}}
+@media(max-width:365px){nav{gap:8px;padding-inline:10px}.brand img{width:62px}nav a{font-size:.79rem}}

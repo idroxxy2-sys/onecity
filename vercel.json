@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    { "source": "/games/gta-vice-city", "destination": "/games/quenq-gta-vice-city/", "permanent": true },
+    { "source": "/games/gta-vice-city/index.html", "destination": "/games/quenq-gta-vice-city/", "permanent": true },
+    { "source": "/test-page.html", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/vcsky/:file*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ],
   "rewrites": [
     {
       "source": "/",
