@@ -102,14 +102,17 @@ if (byId('lookup')) {
   const input = byId('lookup');
   input.oninput = () => {
     const query = input.value.trim().toUpperCase();
-    const matches = [...document.querySelectorAll('[data-code]')].filter(el => el.dataset.code.startsWith(query));
-    byId('matches').textContent = !query ? '' : matches.slice(0,5).map(el => Array.from(el.cells, cell => cell.textContent).join(' — ')).join('\n') || 'No matching code in this list.';
+    const weather = ['ALOVELYDAY','APLEASANTDAY','ABITDRIEG','CANTSEEATHING','CATSANDDOGS'];
+    const matches = [...document.querySelectorAll('[data-code]')].filter(el =>
+      el.dataset.code.startsWith(query) || el.cells[1].textContent.toUpperCase().includes(query) ||
+      ('WEATHER'.startsWith(query) && weather.includes(el.dataset.code)));
+    byId('matches').textContent = !query ? '' : matches.map(el => Array.from(el.cells, cell => cell.textContent).join(' — ')).join('\n') || 'No matching code in this list.';
   };
 }
 
 if (byId('draft')) byId('draft').onsubmit = event => {
   event.preventDefault();
-  location.href = 'mailto:support@quenqq.com?subject=QUENQQ%20feedback&body=' + encodeURIComponent(byId('message').value);
+  location.href = 'mailto:texasroadhousenutrition@gmail.com?subject=QUENQQ%20feedback&body=' + encodeURIComponent(byId('message').value);
 };
 
 if (byId('cash')) {

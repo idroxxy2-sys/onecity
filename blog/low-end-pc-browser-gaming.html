@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-9766125201390520">
+<meta name="google-site-verification" content="eIq_OuJPM_wE4KD1Ogi26hysCxtZZj5sZ2OTbDgO66A">
+<title>Browser gaming on a low-end PC: measure the stutter | QUENQQ</title>
+<meta name="description" content="Run a five-second timing check and compare two setups before changing graphics settings or clearing any data.">
+<link rel="canonical" href="https://quenqq.com/blog/low-end-pc-browser-gaming.html">
+<meta property="og:title" content="Browser gaming on a low-end PC: measure the stutter">
+<meta property="og:description" content="Run a five-second timing check and compare two setups before changing graphics settings or clearing any data.">
+<meta property="og:image" content="https://quenqq.com/images/vice-city-banner.webp">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://quenqq.com/blog/low-end-pc-browser-gaming.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/logo.svg">
+<link rel="stylesheet" href="/css/editorial.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://quenqq.com/blog/low-end-pc-browser-gaming.html","headline":"Browser gaming on a low-end PC: measure the stutter","description":"Run a five-second timing check and compare two setups before changing graphics settings or clearing any data.","image":"https://quenqq.com/images/vice-city-banner.webp","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"QUENQQ","url":"https://quenqq.com/about.html"}}</script>
+<script defer src="/js/site.js"></script>
+<script defer src="/js/guides.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><img src="/images/logo-wide.webp" alt="QUENQQ"></a>
+<a href="/">Home</a>
+<a href="/games/quenq-gta-vice-city/">Play</a>
+<a href="/blog/" aria-current="location">Guides</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+</nav></header>
+<main id="main">
+<article><a href="/blog/">All guides</a> / <span class="tag">Performance</span>
+<h1>Browser gaming on a low-end PC: measure the stutter</h1><p class="lede">Run a five-second timing check and compare two setups before changing graphics settings or clearing any data.</p>
+<p class="meta">By <a href="/about.html">QUENQQ</a> · Published <time datetime="2026-12-25">25 December 2026</time></p>
+<p>Suppose the menu opens quickly but every turn in traffic feels uneven. A faster connection might help the next download. It won’t explain why a corner feels different on the second lap. Separate three observations before you change anything. How long until the menu appears? Does this page receive regular animation callbacks? Does the same section of road stutter every time?</p>
+<section class="tool"><h2>Check the browser’s timing</h2>
+<p>Keep this tab in front. Run the test once with your usual tabs open, then repeat after closing one busy tab. Results stay here until you reload.</p>
+<button id="run-test">Run 5-second test</button>
+<output id="reading">Ready to sample this page.</output><ol id="samples" aria-label="Test results"></ol>
+<noscript>Timing measurements need JavaScript. You can still use the driving comparison below.</noscript></section>
+<h2>What counts as a bad result?</h2>
+<p>At 60 Hz the screen refreshes about every 16.7 milliseconds. At 120 Hz that interval is roughly 8.3 ms. A steady 60 callbacks per second on a 60 Hz display is expected. You don’t need to chase a friend’s 120. Compare your own runs with the same refresh rate and power settings.</p>
+<p><strong>Read the second number first.</strong> The 95th percentile, or p95, is the interval at or below which 95% of the sampled gaps fell. In a 300-gap run, the 285th shortest gap sets that value. A single long interruption can hide above that cutoff. The third number counts intervals strictly longer than 50 ms, roughly three refreshes on a 60 Hz panel.</p>
+<aside><strong>Our reference run</strong><p id="reference">On 25 December 2026 we ran this test three times in automated Chrome 159 on Windows at 1280 × 720. The readings were 60.0, 59.8 and 59.2 callbacks per second. Corresponding p95 intervals were 17.0, 17.0 and 17.1 ms. None of the three runs had a gap above 50 ms. These numbers describe the test browser. We did not benchmark a specific low-end laptop.</p><p>This measures browser scheduling on a mostly idle page. A game also has to simulate traffic, process inputs and draw the scene. The readings cannot tell you its frame rate.</p></aside>
+<h2>Try one repeatable drive</h2>
+<ol><li>Make a clean save near Ocean View. Choose a car, a starting intersection and two turns. Keep the same camera view. Let the scene settle before counting pauses.</li>
+<li>Drive the route once to warm up, then twice while counting visible hitches. If traffic blocks you, discard that run. Write down which turn felt rough.</li>
+<li>Change one variable. Close a busy tab or lower the rendering resolution if the game offers that setting. A smaller window alone may leave the drawing buffer unchanged.</li>
+<li>Repeat the route, restore your first setting and drive once more. If the final run is just as smooth, the improvement may have come from warming up rather than the setting.</li></ol>
+<h2>Choose the next test from the symptom</h2>
+<p><strong>Both tests improve after closing tabs.</strong> Reopen one tab at a time and repeat. A video call, screen recorder or busy dashboard gives you a specific workload to compare. Keep your usual security protections on.</p>
+<p><strong>The page looks steady but driving is choppy.</strong> Try a lower in-game resolution. Going from 1920 × 1080 to 1280 × 720 leaves about 44% of the original pixels. The engine still has to simulate the same traffic. If only crowded junctions stutter, reducing pixel count may have little effect.</p>
+<p><strong>The first lap stutters, subsequent laps improve.</strong> Record first and repeat runs separately. If the delay comes before the menu, switch to the <a href="/blog/vice-city-download-size.html">transfer calculator</a>. If only your camera drifts, check <a href="/blog/browser-gamepad-test.html">stick readings</a> with the controller at rest.</p>
+<h2>Sources and scope</h2><p>We use successive timestamps from <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">requestAnimationFrame</a> and discard interrupted runs using the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API">Page Visibility API</a>. Five seconds is a quick comparison window. It cannot capture a long session’s thermal slowdown.</p>
+<p class="meta">Playing a different edition? <a href="/contact.html">Report a correction</a> with the title, platform and step that changed.</p></article>
+<h2>Read next</h2><div class="grid"><a class="card" href="/blog/vice-city-death-row-walkthrough.html"><span class="tag">Mission guide</span><b>Death Row walkthrough: get Lance out of the scrapyard</b><span>Find where your rescue loses time, plan a clean exit and make the hospital run with a damaged car.</span></a>
+<a class="card" href="/blog/vice-city-hidden-packages.html"><span class="tag">Collectibles</span><b>10 Vice City hidden packages for your first armor pickup</b><span>Follow an interactive route through Ocean Beach and Washington Beach. Mark each stop as you go and skip the rooftop jumps.</span></a></div>
+</main>
+<footer><div class="foot"><strong>© 2026 QUENQQ</strong><a href="/about.html">Editorial policy</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/dmca.html">Copyright</a></div></footer>
+</body></html>
