@@ -182,16 +182,17 @@
       <header><h2>VEHICLE SPAWNER</h2><button type="button" class="spawn-close" aria-label="Close vehicle spawner">×</button></header>
       <p>Choose a built-in vehicle. Cheats only work during gameplay, not in pause menus or cutscenes.</p>
       <div id="spawn-options">
-        <button type="button" data-cheat="GETTHEREFAST">Sabre Turbo<span>Sports car</span></button>
-        <button type="button" data-cheat="GETTHEREVERYFASTINDEED">Hotring Racer<span>Race car</span></button>
-        <button type="button" data-cheat="GETTHEREAMAZINGLYFAST">Hotring Racer 2<span>Race car</span></button>
-        <button type="button" data-cheat="TRAVELINSTYLE">Bloodring Banger<span>Stadium car</span></button>
-        <button type="button" data-cheat="GETTHEREQUICKLY">Bloodring Banger 2<span>Stadium car</span></button>
-        <button type="button" data-cheat="ROCKANDROLLCAR">Love Fist Limo<span>Limousine</span></button>
-        <button type="button" data-cheat="THELASTRIDE">Romero's Hearse<span>Hearse</span></button>
-        <button type="button" data-cheat="RUBBISHCAR">Trashmaster<span>Truck</span></button>
-        <button type="button" data-cheat="BETTERTHANWALKING">Caddy<span>Golf cart</span></button>
-        <button type="button" data-cheat="PANZER">Rhino<span>Tank</span></button>
+        <button type="button" data-cheat="GETTHEREFAST" data-model="sabretur">Sabre Turbo<span>Sports car</span></button>
+        <button type="button" data-cheat="GETTHEREVERYFASTINDEED" data-model="hotrina">Hotring Racer<span>Race car</span></button>
+        <button type="button" data-cheat="GETTHEREAMAZINGLYFAST" data-model="hotrinb">Hotring Racer 2<span>Race car</span></button>
+        <button type="button" data-cheat="TRAVELINSTYLE" data-model="bloodra">Bloodring Banger<span>Stadium car</span></button>
+        <button type="button" data-cheat="GETTHEREQUICKLY" data-model="bloodrb">Bloodring Banger 2<span>Stadium car</span></button>
+        <button type="button" data-cheat="ROCKANDROLLCAR" data-model="lovefist">Love Fist Limo<span>Limousine</span></button>
+        <button type="button" data-cheat="THELASTRIDE" data-model="romero">Romero's Hearse<span>Hearse</span></button>
+        <button type="button" data-cheat="RUBBISHCAR" data-model="trash">Trashmaster<span>Truck</span></button>
+        <button type="button" data-cheat="BETTERTHANWALKING" data-model="caddy">Caddy<span>Golf cart</span></button>
+        <button type="button" data-cheat="PANZER" data-model="rhino">Rhino<span>Tank</span></button>
+        <button type="button" data-model="pcj600">PCJ-600 Drag<span>Custom bike</span></button>
       </div>
     </section>
     <div id="spawn-status" role="status" aria-live="polite"></div>
@@ -380,20 +381,35 @@
       touchControls.classList.remove('spawn-open');
     });
     spawnPanel?.addEventListener('pointerdown', event => event.stopPropagation());
-    document.querySelectorAll('#spawn-options [data-cheat]').forEach(option => {
+    document.querySelectorAll('#spawn-options [data-model]').forEach(option => {
       option.addEventListener('pointerdown', event => {
         event.preventDefault();
         event.stopPropagation();
         const cheat = option.dataset.cheat;
-        spawnStatus.textContent = `Sending ${cheat}…`;
+        const model = option.dataset.model;
+        const name = option.firstChild.textContent.trim();
+        spawnStatus.textContent = `Spawning ${name}…`;
         spawnStatus.classList.add('show');
         clearTimeout(spawnStatusTimeout);
         touchControls.classList.remove('spawn-open');
-        typeCheat(cheat);
+
+        const engineModule = window.Module;
+        let spawnedDirectly = false;
+        if (model && engineModule?.ccall && typeof engineModule._ViceSpawnVehicle === 'function') {
+          const result = engineModule.ccall('ViceSpawnVehicle', 'number', ['string'], [model]);
+          spawnedDirectly = result === 1;
+        }
+        if (!spawnedDirectly && cheat) {
+          typeCheat(cheat);
+        }
         setTimeout(() => {
-          spawnStatus.textContent = `${option.firstChild.textContent.trim()} cheat sent.`;
+          spawnStatus.textContent = spawnedDirectly
+            ? `${name} spawned.`
+            : cheat
+              ? `${name} cheat sent.`
+              : `${name} needs rebuilt engine.`;
           spawnStatusTimeout = setTimeout(() => spawnStatus.classList.remove('show'), 1800);
-        }, cheat.length * 75 + 100);
+        }, spawnedDirectly ? 100 : cheat.length * 75 + 100);
       });
     });
 
