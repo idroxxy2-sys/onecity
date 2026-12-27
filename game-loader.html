@@ -60,6 +60,7 @@
     .touch-control:active{background:linear-gradient(145deg,#ff75b8,#a52e69);border-color:#fff;transform:scale(.92)}
     .touch-control.menu{left:2vmin;top:2vmin;width:56px;height:56px}
     .touch-control.map{left:calc(2vmin + 64px);top:2vmin;width:56px;height:56px;color:#ffe3f2}
+    .touch-control.spawn{left:calc(2vmin + 128px);top:2vmin;width:64px;height:56px;border-radius:18px;color:#ffe3f2}
     .touch-control.run{right:3vmin;bottom:8vmin}
     .touch-control.jump{right:19vmin;bottom:8vmin}
     .touch-control.fist{right:3vmin;bottom:27vmin;width:70px;height:70px}
@@ -105,6 +106,38 @@
     #menu-nav .right{right:8px;top:67px}
     #menu-nav .confirm{left:67px;top:67px;width:64px;height:64px;background:rgba(255,95,166,.72)}
     #menu-nav .back{right:-42px;bottom:-18px;width:52px;height:52px;font-size:12px}
+    #spawn-panel{
+      display:none;position:fixed;left:50%;top:50%;z-index:140;
+      width:min(520px,92vw);max-height:82vh;overflow:auto;
+      transform:translate(-50%,-50%);padding:16px;border-radius:20px;
+      background:rgba(8,9,20,.94);border:1px solid rgba(255,255,255,.24);
+      box-shadow:0 18px 48px rgba(0,0,0,.52);backdrop-filter:blur(10px);
+      pointer-events:auto
+    }
+    #touch-controls.spawn-open #spawn-panel{display:block}
+    #spawn-panel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    #spawn-panel h2{font-size:16px;letter-spacing:.08em;color:#ff9acb}
+    #spawn-panel p{font-size:11px;color:#c8c8d3;margin:4px 0 12px}
+    #spawn-panel .spawn-close{
+      width:38px;height:38px;border:1px solid rgba(255,255,255,.24);border-radius:50%;
+      background:rgba(255,255,255,.08);color:#fff;font-size:20px
+    }
+    #spawn-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #spawn-options button{
+      min-height:48px;padding:8px;border:1px solid rgba(255,255,255,.2);border-radius:12px;
+      background:linear-gradient(145deg,rgba(49,43,66,.96),rgba(17,18,32,.96));
+      color:#fff;text-align:left;font-size:12px;font-weight:700;touch-action:manipulation
+    }
+    #spawn-options button span{display:block;margin-top:3px;color:#ff9acb;font-size:10px;font-weight:500}
+    #spawn-options button:active{background:linear-gradient(145deg,#ff75b8,#a52e69)}
+    #spawn-status{
+      position:fixed;left:50%;top:12vmin;z-index:150;
+      padding:10px 16px;border:1px solid rgba(255,255,255,.2);border-radius:999px;
+      background:rgba(8,9,20,.88);color:#fff;font-size:12px;
+      transform:translate(-50%,-8px);opacity:0;pointer-events:none;
+      transition:opacity .15s ease,transform .15s ease;white-space:nowrap
+    }
+    #spawn-status.show{opacity:1;transform:translate(-50%,0)}
   </style>
 </head>
 <body data-is-touch="0" data-state-car="0" data-state-car-gun="0" data-state-gun="0" data-state-bike="0"
@@ -123,6 +156,7 @@
     <div id="look" class="zone" aria-label="Camera"></div>
     <button type="button" class="touch-control menu" aria-label="Pause menu">MENU</button>
     <button type="button" class="touch-control map" aria-label="Open map or pause menu">MAP</button>
+    <button type="button" class="touch-control spawn" aria-label="Open vehicle spawner">VEH</button>
     <button type="button" class="touch-control run" aria-label="Run or accelerate">RUN</button>
     <button type="button" class="touch-control jump" aria-label="Jump or brake">JUMP</button>
     <button type="button" class="touch-control fist" aria-label="Action or fire">ACT</button>
@@ -144,6 +178,23 @@
       <button type="button" class="confirm" data-key="Enter" data-code="Enter" data-keycode="13" aria-label="Confirm">OK</button>
       <button type="button" class="back" aria-label="Close menu">BACK</button>
     </div>
+    <section id="spawn-panel" aria-label="Spawn a vehicle">
+      <header><h2>VEHICLE SPAWNER</h2><button type="button" class="spawn-close" aria-label="Close vehicle spawner">×</button></header>
+      <p>Choose a built-in vehicle. Cheats only work during gameplay, not in pause menus or cutscenes.</p>
+      <div id="spawn-options">
+        <button type="button" data-cheat="GETTHEREFAST">Sabre Turbo<span>Sports car</span></button>
+        <button type="button" data-cheat="GETTHEREVERYFASTINDEED">Hotring Racer<span>Race car</span></button>
+        <button type="button" data-cheat="GETTHEREAMAZINGLYFAST">Hotring Racer 2<span>Race car</span></button>
+        <button type="button" data-cheat="TRAVELINSTYLE">Bloodring Banger<span>Stadium car</span></button>
+        <button type="button" data-cheat="GETTHEREQUICKLY">Bloodring Banger 2<span>Stadium car</span></button>
+        <button type="button" data-cheat="ROCKANDROLLCAR">Love Fist Limo<span>Limousine</span></button>
+        <button type="button" data-cheat="THELASTRIDE">Romero's Hearse<span>Hearse</span></button>
+        <button type="button" data-cheat="RUBBISHCAR">Trashmaster<span>Truck</span></button>
+        <button type="button" data-cheat="BETTERTHANWALKING">Caddy<span>Golf cart</span></button>
+        <button type="button" data-cheat="PANZER">Rhino<span>Tank</span></button>
+      </div>
+    </section>
+    <div id="spawn-status" role="status" aria-live="polite"></div>
   </div>
   <script>
     const button = document.getElementById('B');
@@ -217,9 +268,24 @@
     const touchControls = document.getElementById('touch-controls');
 
     function sendKey(type, key, code, keyCode) {
-      const options = { key, code, keyCode, which: keyCode, bubbles: true, cancelable: true };
+      const options = { key, code, keyCode, which: keyCode, charCode: keyCode, bubbles: true, cancelable: true };
       const event = new KeyboardEvent(type, options);
-      document.dispatchEvent(event);
+      const canvas = document.getElementById('canvas');
+      (canvas || document).dispatchEvent(event);
+    }
+
+    function typeCheat(cheat) {
+      const canvas = document.getElementById('canvas');
+      canvas?.focus();
+      for (let index = 0; index < cheat.length; index += 1) {
+        const char = cheat[index];
+        const keyCode = char.charCodeAt(0);
+        const code = `Key${char}`;
+        const delay = index * 75;
+        setTimeout(() => sendKey('keydown', char, code, keyCode), delay);
+        setTimeout(() => sendKey('keypress', char, code, keyCode), delay + 8);
+        setTimeout(() => sendKey('keyup', char, code, keyCode), delay + 16);
+      }
     }
 
     function wireJoystick(id) {
@@ -287,6 +353,36 @@
       touchControls.classList.remove('menu-open');
       sendKey('keydown', 'Escape', 'Escape', 27);
       setTimeout(() => sendKey('keyup', 'Escape', 'Escape', 27), 100);
+    });
+
+    const spawnPanel = document.getElementById('spawn-panel');
+    const spawnStatus = document.getElementById('spawn-status');
+    let spawnStatusTimeout;
+    document.querySelector('.touch-control.spawn')?.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      touchControls.classList.toggle('spawn-open');
+      touchControls.classList.remove('menu-open');
+    });
+    document.querySelector('#spawn-panel .spawn-close')?.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      touchControls.classList.remove('spawn-open');
+    });
+    spawnPanel?.addEventListener('pointerdown', event => event.stopPropagation());
+    document.querySelectorAll('#spawn-options [data-cheat]').forEach(option => {
+      option.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const cheat = option.dataset.cheat;
+        spawnStatus.textContent = `Sending ${cheat}…`;
+        spawnStatus.classList.add('show');
+        clearTimeout(spawnStatusTimeout);
+        touchControls.classList.remove('spawn-open');
+        typeCheat(cheat);
+        setTimeout(() => {
+          spawnStatus.textContent = `${option.firstChild.textContent.trim()} cheat sent.`;
+          spawnStatusTimeout = setTimeout(() => spawnStatus.classList.remove('show'), 1800);
+        }, cheat.length * 75 + 100);
+      });
     });
 
     addEventListener('unhandledrejection', event => fail(event.reason));
