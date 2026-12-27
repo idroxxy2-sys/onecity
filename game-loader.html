@@ -15,6 +15,96 @@
     #B{padding:14px 48px;font-size:1.1em;background:#ff83bd;color:#160917;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
     .H{display:none!important}
     canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+
+    #touch-controls{display:none}
+    [data-is-touch="1"] #touch-controls{display:block}
+    #touch-controls{
+      position:fixed;inset:0;z-index:100;
+      pointer-events:none;touch-action:none;
+      user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+    }
+    #touch-controls .zone{
+      position:fixed;bottom:0;width:38%;height:54%;
+      pointer-events:auto;touch-action:none
+    }
+    #move{left:0}
+    #look{right:0}
+    #move::before,#look::before{
+      content:"";position:absolute;width:clamp(86px,18vmin,150px);height:clamp(86px,18vmin,150px);
+      bottom:5vmin;border:2px solid rgba(255,255,255,.24);border-radius:50%;
+      background:rgba(10,10,20,.22);box-shadow:inset 0 0 24px rgba(255,255,255,.06)
+    }
+    #move::before{left:5vmin}
+    #look::before{right:5vmin}
+    #move::after,#look::after{
+      content:"";position:absolute;width:clamp(42px,8vmin,68px);height:clamp(42px,8vmin,68px);
+      bottom:calc(5vmin + clamp(22px,5vmin,41px));border-radius:50%;
+      background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.08));
+      border:1px solid rgba(255,255,255,.5);
+      box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 8px rgba(255,255,255,.18);
+      transform:translate(var(--knob-x,0),var(--knob-y,0));transition:transform 70ms linear
+    }
+    #move::after{left:calc(5vmin + clamp(22px,5vmin,41px))}
+    #look::after{right:calc(5vmin + clamp(22px,5vmin,41px))}
+    #touch-controls.pressed #move::after,#touch-controls.pressed #look::after{transition:none}
+    .touch-control{
+      position:fixed;display:grid;place-items:center;
+      width:clamp(52px,13vmin,96px);height:clamp(52px,13vmin,96px);
+      border:1px solid rgba(255,255,255,.42);border-radius:50%;
+      background:linear-gradient(145deg,rgba(48,48,70,.78),rgba(10,10,22,.78));color:#fff;
+      box-shadow:0 7px 18px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.24);
+      font:700 clamp(11px,2.4vmin,18px)/1 Arial,sans-serif;
+      text-shadow:0 1px 3px #000;pointer-events:auto;
+      touch-action:none;-webkit-tap-highlight-color:transparent
+    }
+    .touch-control:active{background:linear-gradient(145deg,#ff75b8,#a52e69);border-color:#fff;transform:scale(.92)}
+    .touch-control.menu{left:2vmin;top:2vmin;width:56px;height:56px}
+    .touch-control.map{left:calc(2vmin + 64px);top:2vmin;width:56px;height:56px;color:#ffe3f2}
+    .touch-control.run{right:3vmin;bottom:8vmin}
+    .touch-control.jump{right:19vmin;bottom:8vmin}
+    .touch-control.fist{right:3vmin;bottom:27vmin;width:70px;height:70px}
+    .touch-control.drift{right:21vmin;bottom:27vmin;width:70px;height:70px}
+    .touch-control.getIn{right:13vmin;bottom:43vmin;width:60px;height:60px}
+    .touch-control.weapon{right:2vmin;top:3vmin}
+    .touch-control.radio{right:18vmin;top:3vmin;width:62px;height:62px}
+    .touch-control.camera{right:32vmin;top:3vmin;width:62px;height:62px}
+    .touch-control.horn{right:13vmin;bottom:56vmin;width:48px;height:48px}
+    .touch-control.job{display:none}
+    .touch-control.mobile{display:none}
+    .touch-control.fireLeft,.touch-control.fireRight{display:none;bottom:29vmin;width:64px;height:64px}
+    [data-state-gun="1"] .touch-control.fireLeft,
+    [data-state-gun="1"] .touch-control.fireRight{display:grid}
+    .touch-control.fireLeft{left:34vmin}
+    .touch-control.fireRight{left:47vmin}
+    [data-state-car="1"] .touch-control.run{bottom:8vmin}
+    [data-state-car="1"] .touch-control.jump{display:none}
+    [data-state-car="1"] .touch-control.fist{display:none}
+    [data-state-car="1"] .touch-control.drift{display:grid}
+    [data-state-car="0"] .touch-control.drift{display:none}
+    #menu-nav{
+      position:fixed;left:50%;top:50%;z-index:130;
+      width:198px;height:198px;transform:translate(-50%,100vh);
+      border-radius:24px;background:rgba(7,8,18,.82);
+      border:1px solid rgba(255,255,255,.22);box-shadow:0 16px 40px rgba(0,0,0,.42);
+      backdrop-filter:blur(8px);pointer-events:none;opacity:0;
+      transition:transform .18s ease,opacity .18s ease
+    }
+    #touch-controls.menu-open #menu-nav{
+      transform:translate(-50%,-50%);opacity:1;pointer-events:auto
+    }
+    #menu-nav button{
+      position:absolute;width:64px;height:64px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.38);
+      background:linear-gradient(145deg,rgba(62,62,84,.95),rgba(18,18,32,.95));
+      color:#fff;font-size:18px;font-weight:800;touch-action:none
+    }
+    #menu-nav button:active{background:#ff75b8}
+    #menu-nav .up{left:67px;top:8px}
+    #menu-nav .down{left:67px;bottom:8px}
+    #menu-nav .left{left:8px;top:67px}
+    #menu-nav .right{right:8px;top:67px}
+    #menu-nav .confirm{left:67px;top:67px;width:64px;height:64px;background:rgba(255,95,166,.72)}
+    #menu-nav .back{right:-42px;bottom:-18px;width:52px;height:52px;font-size:12px}
   </style>
 </head>
 <body data-is-touch="0" data-state-car="0" data-state-car-gun="0" data-state-gun="0" data-state-bike="0"
@@ -28,8 +118,33 @@
     <div id="LU" class="H"><div class="bw"><div class="bf" id="bar"></div></div><div id="pct" aria-label="Download progress" style="color:#ddd;font-size:.85em">0%</div></div>
   </div>
   <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
-  <div id="move" style="position:fixed;left:0;bottom:0;width:35vw;height:45vh;z-index:50;touch-action:none"></div>
-  <div id="look" style="position:fixed;right:0;bottom:0;width:35vw;height:45vh;z-index:50;touch-action:none"></div>
+  <div id="touch-controls" aria-label="Virtual game controls">
+    <div id="move" class="zone" aria-label="Move"></div>
+    <div id="look" class="zone" aria-label="Camera"></div>
+    <button type="button" class="touch-control menu" aria-label="Pause menu">MENU</button>
+    <button type="button" class="touch-control map" aria-label="Open map or pause menu">MAP</button>
+    <button type="button" class="touch-control run" aria-label="Run or accelerate">RUN</button>
+    <button type="button" class="touch-control jump" aria-label="Jump or brake">JUMP</button>
+    <button type="button" class="touch-control fist" aria-label="Action or fire">ACT</button>
+    <button type="button" class="touch-control drift" aria-label="Handbrake or drift">DRIFT</button>
+    <button type="button" class="touch-control car getIn" aria-label="Enter or exit vehicle">F</button>
+    <button type="button" class="touch-control weapon" aria-label="Change weapon">WEAP</button>
+    <button type="button" class="touch-control radio" aria-label="Radio station">RADIO</button>
+    <button type="button" class="touch-control camera" aria-label="Change camera">CAM</button>
+    <button type="button" class="touch-control horn" aria-label="Horn or siren">HORN</button>
+    <button type="button" class="touch-control job" aria-label="Job action">JOB</button>
+    <button type="button" class="touch-control mobile" aria-label="Mobile action">GO</button>
+    <button type="button" class="touch-control fireLeft" aria-label="Fire left">FIRE</button>
+    <button type="button" class="touch-control fireRight" aria-label="Fire right">FIRE</button>
+    <div id="menu-nav" aria-label="Menu navigation">
+      <button type="button" class="up" data-key="ArrowUp" data-code="ArrowUp" data-keycode="38" aria-label="Menu up">▲</button>
+      <button type="button" class="down" data-key="ArrowDown" data-code="ArrowDown" data-keycode="40" aria-label="Menu down">▼</button>
+      <button type="button" class="left" data-key="ArrowLeft" data-code="ArrowLeft" data-keycode="37" aria-label="Menu left">◀</button>
+      <button type="button" class="right" data-key="ArrowRight" data-code="ArrowRight" data-keycode="39" aria-label="Menu right">▶</button>
+      <button type="button" class="confirm" data-key="Enter" data-code="Enter" data-keycode="13" aria-label="Confirm">OK</button>
+      <button type="button" class="back" aria-label="Close menu">BACK</button>
+    </div>
+  </div>
   <script>
     const button = document.getElementById('B');
     const statusText = document.getElementById('S');
@@ -99,6 +214,81 @@
         await window.VCSKY.start();
       } catch (error) { fail(error); }
     }
+    const touchControls = document.getElementById('touch-controls');
+
+    function sendKey(type, key, code, keyCode) {
+      const options = { key, code, keyCode, which: keyCode, bubbles: true, cancelable: true };
+      const event = new KeyboardEvent(type, options);
+      document.dispatchEvent(event);
+    }
+
+    function wireJoystick(id) {
+      const zone = document.getElementById(id);
+      if (!zone) return;
+      const reset = () => {
+        zone.style.setProperty('--knob-x', '0px');
+        zone.style.setProperty('--knob-y', '0px');
+        touchControls.classList.remove('pressed');
+      };
+      const moveKnob = (event) => {
+        const rect = zone.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.bottom - Math.min(rect.width, rect.height) * 0.42;
+        const dx = event.clientX - centerX;
+        const dy = event.clientY - centerY;
+        const max = Math.min(rect.width, rect.height) * 0.16;
+        const distance = Math.hypot(dx, dy) || 1;
+        const scale = distance > max ? max / distance : 1;
+        zone.style.setProperty('--knob-x', `${dx * scale}px`);
+        zone.style.setProperty('--knob-y', `${dy * scale}px`);
+        touchControls.classList.add('pressed');
+      };
+      zone.addEventListener('pointerdown', event => {
+        zone.setPointerCapture?.(event.pointerId);
+        moveKnob(event);
+      });
+      zone.addEventListener('pointermove', event => {
+        if (event.buttons) moveKnob(event);
+      });
+      zone.addEventListener('pointerup', reset);
+      zone.addEventListener('pointercancel', reset);
+    }
+    wireJoystick('move');
+    wireJoystick('look');
+
+    const mapButton = document.querySelector('.touch-control.map');
+    mapButton?.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      touchControls.classList.toggle('menu-open');
+      sendKey('keydown', 'Escape', 'Escape', 27);
+      setTimeout(() => sendKey('keyup', 'Escape', 'Escape', 27), 100);
+    });
+
+    document.querySelectorAll('#menu-nav [data-key]').forEach(control => {
+      const press = event => {
+        event.preventDefault();
+        const key = control.dataset.key;
+        const code = control.dataset.code;
+        const keyCode = Number(control.dataset.keycode);
+        sendKey('keydown', key, code, keyCode);
+        control.addEventListener('pointerleave', () => sendKey('keyup', key, code, keyCode), { once: true });
+      };
+      const release = event => {
+        event.preventDefault();
+        sendKey('keyup', control.dataset.key, control.dataset.code, Number(control.dataset.keycode));
+      };
+      control.addEventListener('pointerdown', press);
+      control.addEventListener('pointerup', release);
+      control.addEventListener('pointercancel', release);
+    });
+
+    document.querySelector('#menu-nav .back')?.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      touchControls.classList.remove('menu-open');
+      sendKey('keydown', 'Escape', 'Escape', 27);
+      setTimeout(() => sendKey('keyup', 'Escape', 'Escape', 27), 100);
+    });
+
     addEventListener('unhandledrejection', event => fail(event.reason));
     addEventListener('error', event => fail(event.error));
     button.onclick = start;
