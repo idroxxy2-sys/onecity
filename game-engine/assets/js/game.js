@@ -828,12 +828,51 @@ SHOW_MOUSE_POINTER_TOGGLE=
 UNKNOWN_ACTION=
 `;
 
-const revc_ini = (() => {
-    const cached = localStorage.getItem('vcsky.revc.ini');
-    if (cached) {
-        return cached;
+const oneCityGraphicsProfiles = {
+    hd: { Width: 1920, Height: 1080, DrawDistance: '1.800000', MultiSampling: 4, PedDensity: '1.000000', CarDensity: '1.000000' },
+    balanced: { Width: 1280, Height: 720, DrawDistance: '1.600000', MultiSampling: 0, PedDensity: '0.800000', CarDensity: '0.800000' },
+    performance: { Width: 1280, Height: 720, DrawDistance: '1.200000', MultiSampling: 0, PedDensity: '0.000000', CarDensity: '0.500000' }
+};
+
+const oneCityGraphicsSections = {
+    Width: 'VideoMode',
+    Height: 'VideoMode',
+    DrawDistance: 'Display',
+    MultiSampling: 'Graphics',
+    PedDensity: 'Display',
+    CarDensity: 'Display'
+};
+
+function applyOneCityGraphicsProfile(ini) {
+    const requested = localStorage.getItem('onecity.graphics.preset.v1');
+    const profile = oneCityGraphicsProfiles[requested] || oneCityGraphicsProfiles.hd;
+    let result = ini;
+
+    for (const [key, value] of Object.entries(profile)) {
+        const section = oneCityGraphicsSections[key];
+        const sectionPattern = new RegExp(`(^\\[${section}\\]\\r?\\n)([\\s\\S]*?)(?=^\\[[^\\r\\n]+\\]|$)`, 'im');
+        const sectionMatch = sectionPattern.exec(result);
+        const sectionBody = sectionMatch ? sectionMatch[2] : '';
+        const setting = new RegExp(`^${key}=.*$`, 'im');
+        const updatedBody = setting.test(sectionBody)
+            ? sectionBody.replace(setting, `${key}=${value}`)
+            : `${sectionBody.replace(/\s*$/, '')}\n${key}=${value}\n`;
+
+        if (sectionMatch) {
+            result = result.slice(0, sectionMatch.index)
+                + sectionMatch[1] + updatedBody
+                + result.slice(sectionMatch.index + sectionMatch[0].length);
+        } else {
+            result += `\n[${section}]\n${key}=${value}\n`;
+        }
     }
-    return revc_iniDefault;
+
+    return result;
+}
+
+const revc_ini = (() => {
+    const cached = localStorage.getItem('vcsky.revc.ini') || revc_iniDefault;
+    return applyOneCityGraphicsProfile(cached);
 })();
 
 function _adsDisabled() {}

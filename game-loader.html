@@ -142,6 +142,13 @@
     .bf{background:linear-gradient(90deg,#22d3ee,#86efac)}
     #B{background:linear-gradient(120deg,#67e8f9,#22d3ee);color:#06121b}
     #B:hover{background:#a5f3fc}
+    #L .graphics-picker{width:min(360px,90vw);margin:0 auto 14px;text-align:left}
+    #L .graphics-picker label,#rp-panel .graphics-picker label{display:block;color:#b9c8d7;font-size:12px;margin:10px 0 5px}
+    #L .graphics-picker select,#rp-panel .graphics-picker select{
+      width:100%;padding:10px;border-radius:10px;border:1px solid rgba(103,232,249,.32);
+      background:#0b1c2a;color:#ecfeff;font:600 13px Arial,sans-serif
+    }
+    #L .graphics-note,#rp-panel .graphics-note{color:#a7b8c8;font-size:10px;line-height:1.45;margin:6px 0}
     .touch-control:active,#menu-nav button:active{background:linear-gradient(145deg,#22d3ee,#0891b2)}
     #spawn-panel h2,#spawn-options button span{color:#67e8f9}
     #spawn-options button:active{background:linear-gradient(145deg,#164e63,#0e7490)}
@@ -185,6 +192,15 @@
   <div id="L">
     <h1>OneCity Roleplay</h1>
     <p id="S" role="status">First load ~143 MB plus extras</p>
+    <div class="graphics-picker">
+      <label for="graphics-quality">Kualitas grafik</label>
+      <select id="graphics-quality">
+        <option value="hd">HD 1080p · MSAA 4×*</option>
+        <option value="balanced">Balanced 720p</option>
+        <option value="performance">Performa · pedestrian jalanan dikurangi</option>
+      </select>
+      <p class="graphics-note">HD meminta render 1080p dan MSAA 4× jika didukung perangkat; bukan tekstur/model HD. Preset performa mengurangi pedestrian jalanan acak setelah game dimuat ulang; karakter misi/cutscene tidak diklaim hilang.</p>
+    </div>
     <button id="B">▶ ENTER ONECITY</button>
     <div id="LU" class="H"><div class="bw"><div class="bf" id="bar"></div></div><div id="pct" aria-label="Download progress" style="color:#ddd;font-size:.85em">0%</div></div>
   </div>
@@ -198,6 +214,15 @@
     <header><h2>ROLEPLAY PROFILE</h2><button id="rp-close" type="button" aria-label="Close roleplay menu">×</button></header>
     <label for="rp-name">Character name</label>
     <input id="rp-name" maxlength="24" autocomplete="nickname" value="Citizen">
+    <div class="graphics-picker">
+      <label for="rp-graphics-quality">Kualitas grafik (aktif setelah reload)</label>
+      <select id="rp-graphics-quality">
+        <option value="hd">HD 1080p · MSAA 4×*</option>
+        <option value="balanced">Balanced 720p</option>
+        <option value="performance">Performa · pedestrian jalanan dikurangi</option>
+      </select>
+      <p class="graphics-note">*MSAA bergantung dukungan perangkat. Preset performa menonaktifkan pedestrian jalanan acak, bukan karakter misi/cutscene. Perubahan diterapkan saat player dimuat ulang.</p>
+    </div>
     <div class="rp-stats">
       <div class="rp-stat"><span>Cash</span><b id="rp-cash">$2,500</b></div>
       <div class="rp-stat"><span>Level</span><b id="rp-level">1</b></div>
@@ -240,18 +265,18 @@
     </div>
     <section id="spawn-panel" aria-label="Spawn a vehicle">
       <header><h2>VEHICLE SPAWNER</h2><button type="button" class="spawn-close" aria-label="Close vehicle spawner">×</button></header>
-      <p>Choose a built-in vehicle. Cheats only work during gameplay, not in pause menus or cutscenes.</p>
+      <p>Vehicles can only be spawned when supported by the game engine.</p>
       <div id="spawn-options">
-        <button type="button" data-cheat="GETTHEREFAST" data-model="sabretur">Sabre Turbo<span>Sports car</span></button>
-        <button type="button" data-cheat="GETTHEREVERYFASTINDEED" data-model="hotrina">Hotring Racer<span>Race car</span></button>
-        <button type="button" data-cheat="GETTHEREAMAZINGLYFAST" data-model="hotrinb">Hotring Racer 2<span>Race car</span></button>
-        <button type="button" data-cheat="TRAVELINSTYLE" data-model="bloodra">Bloodring Banger<span>Stadium car</span></button>
-        <button type="button" data-cheat="GETTHEREQUICKLY" data-model="bloodrb">Bloodring Banger 2<span>Stadium car</span></button>
-        <button type="button" data-cheat="ROCKANDROLLCAR" data-model="lovefist">Love Fist Limo<span>Limousine</span></button>
-        <button type="button" data-cheat="THELASTRIDE" data-model="romero">Romero's Hearse<span>Hearse</span></button>
-        <button type="button" data-cheat="RUBBISHCAR" data-model="trash">Trashmaster<span>Truck</span></button>
-        <button type="button" data-cheat="BETTERTHANWALKING" data-model="caddy">Caddy<span>Golf cart</span></button>
-        <button type="button" data-cheat="PANZER" data-model="rhino">Rhino<span>Tank</span></button>
+        <button type="button" data-model="sabretur">Sabre Turbo<span>Sports car</span></button>
+        <button type="button" data-model="hotrina">Hotring Racer<span>Race car</span></button>
+        <button type="button" data-model="hotrinb">Hotring Racer 2<span>Race car</span></button>
+        <button type="button" data-model="bloodra">Bloodring Banger<span>Stadium car</span></button>
+        <button type="button" data-model="bloodrb">Bloodring Banger 2<span>Stadium car</span></button>
+        <button type="button" data-model="lovefist">Love Fist Limo<span>Limousine</span></button>
+        <button type="button" data-model="romero">Romero's Hearse<span>Hearse</span></button>
+        <button type="button" data-model="trash">Trashmaster<span>Truck</span></button>
+        <button type="button" data-model="caddy">Caddy<span>Golf cart</span></button>
+        <button type="button" data-model="rhino">Rhino<span>Tank</span></button>
         <button type="button" data-model="pcj600">PCJ-600 Drag<span>Custom bike</span></button>
       </div>
     </section>
@@ -347,20 +372,6 @@
       (canvas || document).dispatchEvent(event);
     }
 
-    function typeCheat(cheat) {
-      const canvas = document.getElementById('canvas');
-      canvas?.focus();
-      for (let index = 0; index < cheat.length; index += 1) {
-        const char = cheat[index];
-        const keyCode = char.charCodeAt(0);
-        const code = `Key${char}`;
-        const delay = index * 75;
-        setTimeout(() => sendKey('keydown', char, code, keyCode), delay);
-        setTimeout(() => sendKey('keypress', char, code, keyCode), delay + 8);
-        setTimeout(() => sendKey('keyup', char, code, keyCode), delay + 16);
-      }
-    }
-
     function wireJoystick(id) {
       const zone = document.getElementById(id);
       if (!zone) return;
@@ -445,31 +456,21 @@
       option.addEventListener('pointerdown', event => {
         event.preventDefault();
         event.stopPropagation();
-        const cheat = option.dataset.cheat;
         const model = option.dataset.model;
         const name = option.firstChild.textContent.trim();
-        spawnStatus.textContent = `Spawning ${name}…`;
         spawnStatus.classList.add('show');
         clearTimeout(spawnStatusTimeout);
         touchControls.classList.remove('spawn-open');
 
         const engineModule = window.Module;
-        let spawnedDirectly = false;
-        if (model && engineModule?.ccall && typeof engineModule._ViceSpawnVehicle === 'function') {
-          const result = engineModule.ccall('ViceSpawnVehicle', 'number', ['string'], [model]);
-          spawnedDirectly = result === 1;
-        }
-        if (!spawnedDirectly && cheat) {
-          typeCheat(cheat);
-        }
-        setTimeout(() => {
-          spawnStatus.textContent = spawnedDirectly
-            ? `${name} spawned.`
-            : cheat
-              ? `${name} cheat sent.`
-              : `${name} needs rebuilt engine.`;
-          spawnStatusTimeout = setTimeout(() => spawnStatus.classList.remove('show'), 1800);
-        }, spawnedDirectly ? 100 : cheat.length * 75 + 100);
+        const canSpawn = model && engineModule?.ccall
+          && typeof engineModule._ViceSpawnVehicle === 'function';
+        const spawned = canSpawn
+          && engineModule.ccall('ViceSpawnVehicle', 'number', ['string'], [model]) === 1;
+        spawnStatus.textContent = spawned
+          ? `${name} spawned.`
+          : `${name} is unavailable in this engine build.`;
+        spawnStatusTimeout = setTimeout(() => spawnStatus.classList.remove('show'), 1800);
       });
     });
 
@@ -490,6 +491,23 @@
     const rpLevel = document.getElementById('rp-level');
     const rpJob = document.getElementById('rp-job');
     const rpStatus = document.getElementById('rp-status');
+    const graphicsSelects = [
+      document.getElementById('graphics-quality'),
+      document.getElementById('rp-graphics-quality')
+    ].filter(Boolean);
+    const storedGraphicsPreset = localStorage.getItem('onecity.graphics.preset.v1');
+    const savedGraphicsPreset = ['hd', 'balanced', 'performance'].includes(storedGraphicsPreset)
+      ? storedGraphicsPreset
+      : 'hd';
+
+    graphicsSelects.forEach(select => {
+      select.value = savedGraphicsPreset;
+      select.addEventListener('change', () => {
+        localStorage.setItem('onecity.graphics.preset.v1', select.value);
+        graphicsSelects.forEach(other => { other.value = select.value; });
+        rpStatus.textContent = 'Preset disimpan. Perubahan grafik aktif setelah player dimuat ulang.';
+      });
+    });
 
     function updateRoleplayUI() {
       rpName.value = rpProfile.name;
