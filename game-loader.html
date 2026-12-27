@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex"><title>Vice City player</title>
+  <meta name="robots" content="noindex"><title>OneCity Roleplay | DimszStudio</title>
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     body{background:#111;color:#fff;font-family:Arial;overflow:hidden;width:100vw;height:100vh}
@@ -70,7 +70,7 @@
     .touch-control.radio{right:18vmin;top:3vmin;width:62px;height:62px}
     .touch-control.camera{right:32vmin;top:3vmin;width:62px;height:62px}
     .touch-control.horn{right:13vmin;bottom:56vmin;width:48px;height:48px}
-    .touch-control.job{display:none}
+    .touch-control.job{display:grid;right:13vmin;bottom:70vmin;width:58px;height:58px}
     .touch-control.mobile{display:none}
     .touch-control.fireLeft,.touch-control.fireRight{display:none;bottom:29vmin;width:64px;height:64px}
     [data-state-gun="1"] .touch-control.fireLeft,
@@ -138,6 +138,36 @@
       transition:opacity .15s ease,transform .15s ease;white-space:nowrap
     }
     #spawn-status.show{opacity:1;transform:translate(-50%,0)}
+    #rp-hud{
+      position:fixed;z-index:120;right:14px;top:14px;min-width:190px;
+      padding:10px 12px;border-radius:14px;border:1px solid rgba(34,211,238,.38);
+      background:linear-gradient(145deg,rgba(8,20,32,.94),rgba(10,10,22,.88));
+      box-shadow:0 10px 28px rgba(0,0,0,.38);pointer-events:none;font-family:Arial,sans-serif
+    }
+    #rp-hud strong{display:block;color:#67e8f9;font-size:13px;letter-spacing:.08em}
+    #rp-hud span{display:block;color:#fff;font-size:11px;margin-top:3px}
+    #rp-hud .rp-money{color:#86efac;font-weight:800;font-size:15px}
+    #rp-panel{
+      display:none;      position:fixed;z-index:10001;left:50%;top:50%;
+      width:min(420px,92vw);transform:translate(-50%,-50%);padding:18px;
+      border-radius:20px;background:rgba(7,14,28,.96);
+      border:1px solid rgba(34,211,238,.36);box-shadow:0 18px 56px rgba(0,0,0,.58);
+      color:#fff;font-family:Arial,sans-serif
+    }
+    #rp-panel.open{display:block}
+    #rp-panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    #rp-panel h2{color:#67e8f9;letter-spacing:.08em;font-size:18px}
+    #rp-panel label{display:block;color:#b9c8d7;font-size:12px;margin-top:10px}
+    #rp-panel input{width:100%;margin-top:5px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#111827;color:#fff}
+    #rp-panel .rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+    #rp-panel .rp-stat{padding:10px;border-radius:12px;background:rgba(34,211,238,.08);text-align:center}
+    #rp-panel .rp-stat span{display:block;color:#a7b8c8;font-size:10px}
+    #rp-panel .rp-stat b{display:block;color:#fff;font-size:15px;margin-top:3px}
+    #rp-panel .rp-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    #rp-panel button{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,#164e63,#0e7490);color:#fff;font-weight:800}
+    #rp-panel #rp-close{width:38px;min-height:38px;border-radius:50%;padding:0;background:#172033}
+    #rp-panel button:active{transform:scale(.97)}
+    #rp-status{min-height:18px;margin-top:10px;color:#86efac;font-size:12px}
   </style>
 </head>
 <body data-is-touch="0" data-state-car="0" data-state-car-gun="0" data-state-gun="0" data-state-bike="0"
@@ -145,12 +175,34 @@
   data-state-disable-controls="0" data-state-panzer="0" data-state-car-with-weapon="0" data-state-hunter="0"
   data-state-scope-mode="0" data-state-scope-gun="0">
   <div id="L">
-    <h1>GTA Vice City Online</h1>
+    <h1>OneCity Roleplay</h1>
     <p id="S" role="status">First load ~143 MB plus extras</p>
-    <button id="B">▶ PLAY GAME</button>
+    <button id="B">▶ ENTER ONECITY</button>
     <div id="LU" class="H"><div class="bw"><div class="bf" id="bar"></div></div><div id="pct" aria-label="Download progress" style="color:#ddd;font-size:.85em">0%</div></div>
   </div>
   <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  <aside id="rp-hud" aria-label="OneCity character status">
+    <strong>ONECITY ROLEPLAY</strong>
+    <span class="rp-money" id="rp-money">$2,500</span>
+    <span id="rp-character">Citizen · Level 1</span>
+  </aside>
+  <section id="rp-panel" aria-label="OneCity roleplay menu">
+    <header><h2>ROLEPLAY PROFILE</h2><button id="rp-close" type="button" aria-label="Close roleplay menu">×</button></header>
+    <label for="rp-name">Character name</label>
+    <input id="rp-name" maxlength="24" autocomplete="nickname" value="Citizen">
+    <div class="rp-stats">
+      <div class="rp-stat"><span>Cash</span><b id="rp-cash">$2,500</b></div>
+      <div class="rp-stat"><span>Level</span><b id="rp-level">1</b></div>
+      <div class="rp-stat"><span>Job</span><b id="rp-job">Idle</b></div>
+    </div>
+    <div class="rp-actions">
+      <button type="button" data-rp-job="Courier">Work Courier</button>
+      <button type="button" data-rp-job="Taxi">Work Taxi</button>
+      <button type="button" data-rp-save>Save Profile</button>
+      <button type="button" data-rp-reset>Reset Profile</button>
+    </div>
+    <div id="rp-status" role="status" aria-live="polite"></div>
+  </section>
   <div id="touch-controls" aria-label="Virtual game controls">
     <div id="move" class="zone" aria-label="Move"></div>
     <div id="look" class="zone" aria-label="Camera"></div>
@@ -412,6 +464,76 @@
         }, spawnedDirectly ? 100 : cheat.length * 75 + 100);
       });
     });
+
+    const RP_KEY = 'onecity.roleplay.profile.v1';
+    const defaultProfile = { name: 'Citizen', cash: 2500, level: 1, xp: 0, job: 'Idle' };
+    let rpProfile = { ...defaultProfile };
+    try {
+      rpProfile = { ...defaultProfile, ...JSON.parse(localStorage.getItem(RP_KEY) || '{}') };
+    } catch {
+      rpProfile = { ...defaultProfile };
+    }
+
+    const rpPanel = document.getElementById('rp-panel');
+    const rpName = document.getElementById('rp-name');
+    const rpMoney = document.getElementById('rp-money');
+    const rpCharacter = document.getElementById('rp-character');
+    const rpCash = document.getElementById('rp-cash');
+    const rpLevel = document.getElementById('rp-level');
+    const rpJob = document.getElementById('rp-job');
+    const rpStatus = document.getElementById('rp-status');
+
+    function updateRoleplayUI() {
+      rpName.value = rpProfile.name;
+      rpMoney.textContent = `$${rpProfile.cash.toLocaleString('en-US')}`;
+      rpCharacter.textContent = `${rpProfile.name} · Level ${rpProfile.level}`;
+      rpCash.textContent = `$${rpProfile.cash.toLocaleString('en-US')}`;
+      rpLevel.textContent = String(rpProfile.level);
+      rpJob.textContent = rpProfile.job;
+    }
+
+    function saveRoleplayProfile(message) {
+      rpProfile.name = rpName.value.trim() || 'Citizen';
+      localStorage.setItem(RP_KEY, JSON.stringify(rpProfile));
+      updateRoleplayUI();
+      rpStatus.textContent = message || 'Roleplay profile saved.';
+    }
+
+    function completeRoleplayJob(job) {
+      const rewards = { Courier: 180, Taxi: 240 };
+      const reward = rewards[job] || 100;
+      rpProfile.job = job;
+      rpProfile.cash += reward;
+      rpProfile.xp += 25;
+      if (rpProfile.xp >= rpProfile.level * 100) {
+        rpProfile.xp = 0;
+        rpProfile.level += 1;
+      }
+      saveRoleplayProfile(`${job} shift complete · +$${reward}`);
+    }
+
+    rpPanel?.addEventListener('click', event => {
+      if (event.target.matches('[data-rp-job]')) {
+        completeRoleplayJob(event.target.dataset.rpJob);
+      } else if (event.target.hasAttribute('data-rp-save')) {
+        saveRoleplayProfile();
+      } else if (event.target.hasAttribute('data-rp-reset')) {
+        rpProfile = { ...defaultProfile };
+        localStorage.setItem(RP_KEY, JSON.stringify(rpProfile));
+        updateRoleplayUI();
+        rpStatus.textContent = 'Roleplay profile reset.';
+      }
+    });
+
+    document.getElementById('rp-close')?.addEventListener('pointerdown', () => rpPanel.classList.remove('open'));
+    document.querySelector('.touch-control.job')?.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      rpPanel.classList.toggle('open');
+    });
+    addEventListener('keydown', event => {
+      if (event.key === 'F4') rpPanel.classList.toggle('open');
+    });
+    updateRoleplayUI();
 
     addEventListener('unhandledrejection', event => fail(event.reason));
     addEventListener('error', event => fail(event.error));

@@ -112,7 +112,7 @@ if (byId('lookup')) {
 
 if (byId('draft')) byId('draft').onsubmit = event => {
   event.preventDefault();
-  location.href = 'mailto:texasroadhousenutrition@gmail.com?subject=QUENQQ%20feedback&body=' + encodeURIComponent(byId('message').value);
+  location.href = 'mailto:texasroadhousenutrition@gmail.com?subject=OneCity%20feedback&body=' + encodeURIComponent(byId('message').value);
 };
 
 if (byId('cash')) {

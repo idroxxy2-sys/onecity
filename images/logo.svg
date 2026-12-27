@@ -9,12 +9,12 @@
     </filter>
   </defs>
   <rect width="100" height="100" rx="16" fill="#0a0a0a"/>
-  <text x="50" y="72" 
-    font-family="Arial Black, Arial, sans-serif" 
-    font-size="72" 
+  <text x="50" y="72"
+    font-family="Arial Black, Arial, sans-serif"
+    font-size="64"
     font-weight="900"
-    text-anchor="middle" 
-    fill="#ff2d95"
+    text-anchor="middle"
+    fill="#22d3ee"
     filter="url(#glow)"
-    letter-spacing="-2">Q</text>
+    letter-spacing="-4">OC</text>
 </svg>
