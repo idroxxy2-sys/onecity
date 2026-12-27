@@ -1,54 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google-adsense-account" content="ca-pub-9766125201390520">
-<meta name="google-site-verification" content="eIq_OuJPM_wE4KD1Ogi26hysCxtZZj5sZ2OTbDgO66A">
-<title>Why does my controller work in the menu but not in Vice City? | OneCity</title>
-<meta name="description" content="Use a live input monitor to separate connection problems, stick drift and browser focus issues.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontrol OneCity — OneCity Roleplay</title>
+<meta name="description" content="Panduan keyboard, tombol sentuh, gamepad, dan menu Roleplay OneCity.">
 <link rel="canonical" href="https://quenqq.com/blog/browser-gamepad-test.html">
-<meta property="og:title" content="Why does my controller work in the menu but not in Vice City?">
-<meta property="og:description" content="Use a live input monitor to separate connection problems, stick drift and browser focus issues.">
-<meta property="og:image" content="https://quenqq.com/images/vice-city-banner.webp">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://quenqq.com/blog/browser-gamepad-test.html">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/images/logo.svg">
-<link rel="stylesheet" href="/css/editorial.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://quenqq.com/blog/browser-gamepad-test.html","headline":"Why does my controller work in the menu but not in Vice City?","description":"Use a live input monitor to separate connection problems, stick drift and browser focus issues.","image":"https://quenqq.com/images/vice-city-banner.webp","dateModified":"2026-12-25","author":{"@type":"Organization","name":"OneCity","url":"https://quenqq.com/about.html"}}</script>
-<script defer src="/js/site.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main"><a class="brand" href="/"><img src="/images/logo-wide.webp" alt="OneCity"></a>
-<a href="/">Home</a>
-<a href="/games/quenq-gta-vice-city/">Play</a>
-<a href="/blog/" aria-current="location">Guides</a>
-<a href="/about.html">About</a>
-<a href="/contact.html">Contact</a>
-</nav></header>
-<main id="main">
-<article><a href="/blog/">All guides</a> / <span class="tag">Controllers</span>
-<h1>Why does my controller work in the menu but not in Vice City?</h1><p class="lede">Use a live input monitor to separate connection problems, stick drift and browser focus issues.</p>
-<p class="meta">By <a href="/about.html">OneCity</a> · Published <time datetime="2026-12-25">25 December 2026</time></p>
-
-<p>A controller can move the selection in a browser menu and still do nothing when Tommy steps outside. The quickest way to narrow that down is to watch what the browser receives before loading the game. You can do that here without installing software.</p>
-<div class="tool"><h2>Live controller monitor</h2><p>Connect one controller, start the test and press a face button. Move each stick separately. The monitor samples the first connected pad ten times a second and stops when you leave the tab.</p><button id="pad">Start controller test</button><pre id="signals" style="white-space:pre-wrap">Test off</pre></div>
-<p>Readings stay on this page. The monitor reads the Gamepad API and sends no commands to your controller. A brief tap between samples may be missed, so hold each button for a second.</p>
-<h2>A one-minute input test</h2>
-<ol><li><strong>Rest both sticks.</strong> Look at the axis values for five seconds. A centered stick should sit near zero. A small fluctuation alone is inconclusive. Record the axis that keeps moving in one direction.</li><li><strong>Press one button at a time.</strong> The pressed list should gain a number and lose it on release. If one press produces two numbers, close any mapping app and repeat before changing your bindings.</li><li><strong>Trace a cross.</strong> Push the left stick fully left, right, up and down. Look for two values that move between negative and positive. Repeat with the right stick. On a standard mapping, axes 0 and 1 typically describe the left stick, and 2 and 3 the right.</li><li><strong>Return to center.</strong> If one axis keeps reading +0.25 after several releases while the opposite stick returns near zero, compare another controller or a wired connection. That reading is a clue, not a universal failure threshold.</li></ol>
-<h2>Use the result to choose your next step</h2>
-<h3>The monitor stays on “Waiting”</h3><p>Bring this tab to the foreground, then press a physical button. Some browsers hold back controller information until you interact. If the device charges over USB but stays invisible, try a cable known to transfer data. Disconnect other pads and virtual controllers to isolate the one you want.</p>
-<h3>The numbers change, but the game ignores them</h3><p>Stop the test. Open the player, click inside the game canvas and try moving in an open area after the menu closes. Clicking Share or a text field moves focus away from the game. If keyboard input returns after clicking the canvas but the pad stays silent, check the game’s controller settings. A working browser signal does not guarantee the engine understands that mapping.</p>
-<h3>The camera keeps turning</h3><p>Compare the direction of rotation with the idle reading. Where a dead zone setting is available, raise it one step and retest slow aiming. Too large a dead zone trades unwanted movement for a delayed response. Change one setting at a time so you can undo it.</p>
-<p>For a useful bug report, include the connection type, mapping label, affected axis or button and whether keyboard input works. See MDN’s <a href="https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API">Gamepad API overview</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Gamepad">controller reading reference</a>.</p>
-<h2>Separate a connection drop from a stuck button</h2>
-<p>Try this short sequence with one controller. Hold a face button, move the left stick in a slow circle, then release the button while keeping the circle going. If the pressed number disappears and the axes continue moving, the browser received the release. If the axes freeze at the same time, repeat with a wired connection before changing the game bindings.</p>
-<p>A trigger can move gradually even though this monitor reports only its pressed state. If acceleration seems to jump straight to full, check the game’s analog settings before concluding the trigger is faulty. For intermittent pauses that affect the keyboard as well, compare two runs of the <a href="/blog/low-end-pc-browser-gaming.html">browser timing test</a>.</p>
-<p class="meta">Found a difference in your copy? <a href="/contact.html">Send a correction</a> with your version and the step that changed.</p></article>
-<h2>Read next</h2><div class="grid"><a class="card" href="/blog/gta-vice-city-not-loading-fix.html"><img loading="lazy" src="/images/blog/fix-errors.webp" alt=""><span class="tag">Troubleshooting</span><b>Vice City stopped loading. What should you try first?</b><span>Use the last thing you saw on screen to find the problem without risking saved progress.</span></a>
-<a class="card" href="/blog/gta-vice-city-beginners-guide.html"><img loading="lazy" src="/images/blog/beginners-guide.webp" alt=""><span class="tag">First session</span><b>Your first hour in Vice City</b><span>A route from Ocean View to your first reliable save, with practice drills for driving and timed missions.</span></a></div>
-</main>
-<footer><div class="foot"><strong>© 2026 OneCity</strong><a href="/about.html">Editorial policy</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/dmca.html">Copyright</a></div></footer>
-</body></html>
+<meta property="og:title" content="Kontrol OneCity — OneCity Roleplay"><meta property="og:description" content="Atur kontrol dan buka profil Roleplay."><meta property="og:image" content="https://quenqq.com/images/og.webp"><meta property="og:type" content="article">
+<link rel="icon" href="/images/logo.svg"><link rel="stylesheet" href="/css/editorial.css">
+</head><body>
+<header><nav aria-label="Navigasi utama"><a class="brand" href="/" aria-label="OneCity Roleplay"><img src="/images/logo.svg" alt=""></a><a href="/">Beranda</a><a href="/games/quenq-gta-vice-city/">Main</a><a href="/blog/" aria-current="page">Panduan</a><a href="/about.html">Tentang</a><a href="/contact.html">Kontak</a></nav></header>
+<main id="main"><article><a href="/blog/">← Panduan Kota</a><p class="tag">KONTROL</p><h1>Kontrol dan menu Roleplay</h1><p class="lede">Player berjalan di dalam frame tersendiri. Klik player dulu agar input keyboard masuk ke game.</p>
+<h2>Keyboard</h2><div class="scroll"><table><thead><tr><th>Aksi</th><th>Tombol</th></tr></thead><tbody><tr><td>Berjalan / mengemudi</td><td>W A S D atau panah</td></tr><tr><td>Lari / rem tangan</td><td>Shift / Spasi</td></tr><tr><td>Masuk atau keluar kendaraan</td><td>F atau Enter</td></tr><tr><td>Ganti kamera</td><td>V</td></tr><tr><td>Pause</td><td>Escape</td></tr><tr><td>Menu profil Roleplay</td><td>F4</td></tr></tbody></table></div>
+<h2>Sentuh dan controller</h2><p>Pada perangkat sentuh, gunakan kontrol virtual yang tampil di player. Dukungan gamepad bergantung pada browser, izin perangkat, dan fokus player. Jika input tidak merespons, klik game atau muat ulang halaman.</p>
+<p><a class="cta" href="/games/quenq-gta-vice-city/">Coba kontrol di OneCity →</a></p></article></main>
+<footer><div class="foot"><strong>© 2026 DimszStudio · OneCity Roleplay</strong><a href="/about.html">Tentang</a><a href="/contact.html">Kontak</a><a href="/privacy-policy.html">Privasi</a><a href="/terms-of-service.html">Ketentuan</a><a href="/dmca.html">Kredit & hak cipta</a></div></footer></body></html>

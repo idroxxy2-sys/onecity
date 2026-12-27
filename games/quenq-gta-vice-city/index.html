@@ -1,123 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google-adsense-account" content="ca-pub-9766125201390520">
-<meta name="google-site-verification" content="eIq_OuJPM_wE4KD1Ogi26hysCxtZZj5sZ2OTbDgO66A">
-<title>OneCity Roleplay | DimszStudio</title>
-<meta name="description" content="Enter OneCity Roleplay, build your character and manage your career in the browser.">
+<title>Masuk ke Kota — OneCity Roleplay</title>
+<meta name="description" content="Masuk ke OneCity Roleplay, atur profil karakter dan mulai shift pertamamu.">
 <link rel="canonical" href="https://quenqq.com/games/quenq-gta-vice-city/">
-<meta property="og:title" content="Play GTA Vice City in your browser">
-<meta property="og:description" content="Open the Vice City player, check keyboard controls and troubleshoot loading, saves and controller input.">
-<meta property="og:image" content="https://quenqq.com/images/vice-city-banner.webp">
+<meta property="og:title" content="Masuk ke Kota — OneCity Roleplay">
+<meta property="og:description" content="Mulai roleplay single-player OneCity di browser.">
+<meta property="og:image" content="https://quenqq.com/images/og.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quenqq.com/games/quenq-gta-vice-city/">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07111d">
 <link rel="icon" href="/images/logo.svg">
 <link rel="stylesheet" href="/css/editorial.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://quenqq.com/games/quenq-gta-vice-city/","headline":"Play GTA Vice City in your browser","description":"Open the Vice City player, check keyboard controls and troubleshoot loading, saves and controller input.","image":"https://quenqq.com/images/vice-city-banner.webp","dateModified":"2026-12-25","author":{"@type":"Organization","name":"OneCity","url":"https://quenqq.com/about.html"}}</script>
 <script defer src="/js/site.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main"><a class="brand" href="/"><img src="/images/logo-wide.webp" alt="OneCity Roleplay"></a>
-<a href="/">Home</a>
-<a href="/games/quenq-gta-vice-city/" aria-current="page">Play</a>
-<a href="/blog/">Guides</a>
-<a href="/about.html">About</a>
-<a href="/contact.html">Contact</a>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header><nav aria-label="Navigasi utama">
+<a class="brand" href="/" aria-label="OneCity Roleplay"><img src="/images/logo.svg" alt=""></a></a>
+<a href="/">Beranda</a>
+<a href="/games/quenq-gta-vice-city/" aria-current="page">Main</a>
+<a href="/blog/">Panduan</a>
+<a href="/about.html">Tentang</a>
+<a href="/contact.html">Kontak</a>
 </nav></header>
 <main id="main">
-<h1>OneCity Roleplay</h1><p>Build a character, earn cash and start a job · <a href="/blog/vice-city-download-size.html">Loading info</a> · <a href="#controls">Controls</a></p>
-<div class="player"><iframe id="app-iframe" title="Vice City game player" src="/game-loader.html" allow="fullscreen; gamepad; autoplay" allowfullscreen></iframe>
-<div class="row"><button id="fullscreen-btn">Fullscreen</button><button id="share-btn">Share</button><span role="status" id="share-status"></span></div></div>
-<p>Click inside the game to give it keyboard focus. On phones, use landscape mode and open the player fullscreen. Virtual controls appear automatically on touch devices; tap <strong>VEH</strong> to send a built-in vehicle cheat. The PCJ-600 uses the custom drag-bike replacement. Some radio and dialogue audio may be silent.</p>
-<details id="controls"><summary>Keyboard and mouse controls</summary><p>Common bindings are shown below. Check your in-game settings if you have remapped a key.</p><div class="scroll" tabindex="0"><table class="controls-table">
-<thead>
-<tr>
-<th>Action</th>
-<th>On Foot</th>
-<th>In Vehicle</th>
-</tr>
-</thead>
+<section class="hero">
+<span class="tag">ONECITY ROLEPLAY · BUILD AWAL</span>
+<h1>Masuk ke kota.</h1>
+<p>Mulai dari warga baru. Buka menu Roleplay di dalam player untuk mengatur profil, lihat uang, lalu coba shift Courier atau Taxi.</p>
+<p class="meta">Profil roleplay disimpan lokal di browser ini. Belum ada akun atau multiplayer.</p>
+</section>
+<section aria-label="Game player">
+<div class="player">
+<iframe id="app-iframe" title="OneCity Roleplay game player" src="/game-loader.html" allow="fullscreen; gamepad; autoplay"></iframe>
+<div class="row"><button id="fullscreen-btn">Layar penuh</button><button id="share-btn">Bagikan</button><span role="status" id="share-status"></span></div>
+</div>
+<p class="meta">Player game dimuat terpisah dari halaman. Klik area game agar keyboard aktif. Di dalam player, tekan <kbd>F4</kbd> untuk buka profil Roleplay.</p>
+</section>
+<section class="grid" aria-label="Status sistem roleplay">
+<article class="card"><span class="tag">KARAKTER</span><b>Profil lokal</b><span>Nama, uang, level, dan pekerjaan terakhir tersimpan pada browser/perangkat ini.</span></article>
+<article class="card"><span class="tag">PEKERJAAN</span><b>Courier · Taxi</b><span>Dua shift simulasi tersedia di menu profil. Sistem pekerjaan yang lebih lengkap masih dalam pengembangan.</span></article>
+<article class="card"><span class="tag">KOTA</span><b>NPC tetap aktif</b><span>Pedestrian dan lalu lintas bawaan tetap dipertahankan agar kota tidak terasa kosong.</span></article>
+</section>
+<details id="controls"><summary>Kontrol keyboard</summary>
+<div class="scroll" tabindex="0"><table class="controls-table">
+<thead><tr><th>Aksi</th><th>Kontrol</th></tr></thead>
 <tbody>
-<tr><td><strong>Move / Steer</strong></td><td>W A S D or Arrow Keys</td><td>W (Gas), S (Brake), A / D (Steer)</td></tr>
-<tr><td><strong>Attack / Fire</strong></td><td>Left Click or Left Ctrl</td><td>Left Click (fire forward)</td></tr>
-<tr><td><strong>Sprint / Handbrake</strong></td><td>Left Shift (sprint)</td><td>Spacebar (handbrake)</td></tr>
-<tr><td><strong>Enter / Exit Vehicle</strong></td><td>F or Enter</td><td>F or Enter</td></tr>
-<tr><td><strong>Jump</strong></td><td>Spacebar</td><td>N/A</td></tr>
-<tr><td><strong>Crouch</strong></td><td>C</td><td>N/A</td></tr>
-<tr><td><strong>Look Behind</strong></td><td>Middle Mouse / Caps Lock</td><td>Middle Mouse</td></tr>
-<tr><td><strong>Camera</strong></td><td>V (switch view)</td><td>V (switch view)</td></tr>
-<tr><td><strong>Change Weapon</strong></td><td>Scroll Wheel / E / Q</td><td>N/A</td></tr>
-<tr><td><strong>Radio Station</strong></td><td>N/A</td><td>R (next station)</td></tr>
-<tr><td><strong>Horn / Siren</strong></td><td>N/A</td><td>Left Shift or H</td></tr>
-<tr><td><strong>Aim / Lock On</strong></td><td>Right Click</td><td>N/A</td></tr>
-<tr><td><strong>Pause / Menu</strong></td><td colspan="2">Escape</td></tr>
-</tbody>
-</table></div></details>
-<details><summary>Check a cheat code</summary><div class="tool"><label for="lookup">Find a PC cheat by its first letters</label> <input id="lookup" maxlength="36" placeholder="Try ASP" autocomplete="off"><output id="matches"></output></div><div hidden><div class="scroll" tabindex="0"><table><tbody><tr data-code="ASPIRINE"><td><code>ASPIRINE</code></td><td>Restores Health to 100%</td></tr>
-<tr data-code="PRECIOUSPROTECTION"><td><code>PRECIOUSPROTECTION</code></td><td>Restores Body Armor to 100%.</td></tr>
-<tr data-code="THUGSTOOLS"><td><code>THUGSTOOLS</code></td><td>Weapon Set 1 (Light/Thug):Brass Knuckles, Baseball Bat, Molotov Cocktails, Colt 45 (9mm), Chrome Shotgun, Tec-9, Kruger Rifle, Sniper Rifle, Flamethrower.</td></tr>
-<tr data-code="PROFESSIONALTOOLS"><td><code>PROFESSIONALTOOLS</code></td><td>Weapon Set 2 (Medium/Pro):Katana, Remote Detonator Grenades, .357 Colt Python, Stubby Shotgun, Mac-10, M4 Assault Rifle, PSG-1 Laser Sniper, RPG Rocket Launcher.</td></tr>
-<tr data-code="NUTTERTOOLS"><td><code>NUTTERTOOLS</code></td><td>Weapon Set 3 (Heavy/Psycho):Chainsaw, Hand Grenades, .357 Colt Python, SPAS-12 Combat Shotgun, MP5 Submachine Gun, M4, PSG-1 Sniper, Minigun.</td></tr>
-<tr data-code="LEAVEMEALONE"><td><code>LEAVEMEALONE</code></td><td>Instantly clears all Wanted Level stars back to zero.</td></tr>
-<tr data-code="YOUWONTTAKEMEALIVE"><td><code>YOUWONTTAKEMEALIVE</code></td><td>Adds 2 Wanted Level stars to your current rating.</td></tr>
-<tr data-code="PANZER"><td><code>PANZER</code></td><td>Rhino Tank</td></tr>
-<tr data-code="GETTHEREFAST"><td><code>GETTHEREFAST</code></td><td>Sabre Turbo</td></tr>
-<tr data-code="GETTHEREVERYFASTINDEED"><td><code>GETTHEREVERYFASTINDEED</code></td><td>Hotring Racer #1 (Livery #27)</td></tr>
-<tr data-code="GETTHEREAMAZINGLYFAST"><td><code>GETTHEREAMAZINGLYFAST</code></td><td>Hotring Racer #2 (Livery #84)</td></tr>
-<tr data-code="TRAVELINSTYLE"><td><code>TRAVELINSTYLE</code></td><td>Bloodring Banger #1</td></tr>
-<tr data-code="GETTHEREQUICKLY"><td><code>GETTHEREQUICKLY</code></td><td>Bloodring Banger #2</td></tr>
-<tr data-code="ROCKANDROLLCAR"><td><code>ROCKANDROLLCAR</code></td><td>Love Fist Limousine</td></tr>
-<tr data-code="THELASTRIDE"><td><code>THELASTRIDE</code></td><td>Romero's Hearse</td></tr>
-<tr data-code="RUBBISHCAR"><td><code>RUBBISHCAR</code></td><td>Trashmaster (Garbage Truck)</td></tr>
-<tr data-code="BETTERTHANWALKING"><td><code>BETTERTHANWALKING</code></td><td>Caddy (Golf Cart)</td></tr>
-<tr data-code="SEAWAYS"><td><code>SEAWAYS</code></td><td>Cars can drive on water (Amphibious Cars).</td></tr>
-<tr data-code="COMEFLYWITHME"><td><code>COMEFLYWITHME</code></td><td>Low gravity flying cars.</td></tr>
-<tr data-code="GRIPISEVERYTHING"><td><code>GRIPISEVERYTHING</code></td><td>Perfect handling and car hopping.</td></tr>
-<tr data-code="BIGBANG"><td><code>BIGBANG</code></td><td>Destroys all nearby cars immediately.</td></tr>
-<tr data-code="AIRSHIP"><td><code>AIRSHIP</code></td><td>Speedboats can fly into the air.</td></tr>
-<tr data-code="GREENLIGHT"><td><code>GREENLIGHT</code></td><td>All traffic lights turn permanently green.</td></tr>
-<tr data-code="AHAIRDRESSERSCAR"><td><code>AHAIRDRESSERSCAR</code></td><td>All traffic turns pink.</td></tr>
-<tr data-code="IWANTITPAINTEDBLACK"><td><code>IWANTITPAINTEDBLACK</code></td><td>All traffic turns black.</td></tr>
-<tr data-code="WHEELSAREALLINEED"><td><code>WHEELSAREALLINEED</code></td><td>Invisible car chassis (wheels only).</td></tr>
-<tr data-code="LOADSOFLITTLETHINGS"><td><code>LOADSOFLITTLETHINGS</code></td><td>Sports cars get oversized monster wheels.</td></tr>
-<tr data-code="MIAMITRAFFIC"><td><code>MIAMITRAFFIC</code></td><td>Aggressive civilian drivers.</td></tr>
-<tr data-code="ALOVELYDAY"><td><code>ALOVELYDAY</code></td><td>Sunny, crystal-clear skies.</td></tr>
-<tr data-code="PLEASANTLYWARM"><td><code>PLEASANTLYWARM</code></td><td>Partly cloudy / light overcast.</td></tr>
-<tr data-code="ABITDRIEG"><td><code>ABITDRIEG</code></td><td>Dense cloudy / overcast skies.</td></tr>
-<tr data-code="CANTSEEATHING"><td><code>CANTSEEATHING</code></td><td>Heavy, dense sea fog.</td></tr>
-<tr data-code="CATSANDDOGS"><td><code>CATSANDDOGS</code></td><td>Tropical thunderstorm with heavy rain.</td></tr>
-<tr data-code="LIFEISPASSINGMEBY"><td><code>LIFEISPASSINGMEBY</code></td><td>Speeds up in-game clock (time fast-forward).</td></tr>
-<tr data-code="STILLLIKEDRESSINGUP"><td><code>STILLLIKEDRESSINGUP</code></td><td>Random Pedestrian Ped Skin</td></tr>
-<tr data-code="LOOKLIKELANCE"><td><code>LOOKLIKELANCE</code></td><td>Lance Vance</td></tr>
-<tr data-code="MYSONISALAWYER"><td><code>MYSONISALAWYER</code></td><td>Ken Rosenberg</td></tr>
-<tr data-code="ILOOKLIKEHILARY"><td><code>ILOOKLIKEHILARY</code></td><td>Hilary King</td></tr>
-<tr data-code="ROCKANDROLLMAN"><td><code>ROCKANDROLLMAN</code></td><td>Jezz Torrent</td></tr>
-<tr data-code="WELOVEOURDICK"><td><code>WELOVEOURDICK</code></td><td>Dick (Love Fist)</td></tr>
-<tr data-code="ONEARMEDBANDIT"><td><code>ONEARMEDBANDIT</code></td><td>Phil Cassidy</td></tr>
-<tr data-code="IDONTHAVETHEGREENSONMYMIND"><td><code>IDONTHAVETHEGREENSONMYMIND</code></td><td>Mercedes Cortez</td></tr>
-<tr data-code="CHEATSHAVEBEENCRACKED"><td><code>CHEATSHAVEBEENCRACKED</code></td><td>Ricardo Diaz</td></tr>
-<tr data-code="FOXYLITTLETHING"><td><code>FOXYLITTLETHING</code></td><td>Candy Suxxx</td></tr>
-<tr data-code="CERTAINDEATH"><td><code>CERTAINDEATH</code></td><td>Smoking Tommy</td></tr>
-<tr data-code="DEEPFRIEDMARSBARS"><td><code>DEEPFRIEDMARSBARS</code></td><td>Fat Tommy</td></tr>
-<tr data-code="PROGRAMMER"><td><code>PROGRAMMER</code></td><td>Skinny Tommy</td></tr>
-<tr data-code="FANNYMAGNET"><td><code>FANNYMAGNET</code></td><td>Female Magnet (Ladies follow Tommy)</td></tr>
-<tr data-code="HOPINGIRL"><td><code>HOPINGIRL</code></td><td>Pedestrians hop into Tommy's car</td></tr>
-<tr data-code="CHICKSWITHGUNS"><td><code>CHICKSWITHGUNS</code></td><td>Female pedestrians carry weapons</td></tr>
-<tr data-code="ONSPEED"><td><code>ONSPEED</code></td><td>Fast Motion (Game runs at 2x speed)</td></tr>
-<tr data-code="BOOOOOORING"><td><code>BOOOOOORING</code></td><td>Slow Motion (Matrix Bullet-Time)</td></tr>
-<tr data-code="FIGHTFIGHTFIGHT"><td><code>FIGHTFIGHTFIGHT</code></td><td>Pedestrian Riot (Citizens fight each other)</td></tr>
-<tr data-code="NOBODYLIKESME"><td><code>NOBODYLIKESME</code></td><td>Pedestrians Attack Tommy</td></tr>
-<tr data-code="OURGODGIVENRIGHTTOBEARARMS"><td><code>OURGODGIVENRIGHTTOBEARARMS</code></td><td>All Pedestrians Armed</td></tr></tbody></table></div></div><a href="/blog/gta-vice-city-cheats-guide.html">Read the cheat and save warnings</a></details>
-<details><summary>Where is my progress saved?</summary><p>Use the cassette marker at a safehouse before quitting. Save to a second slot before experimenting. Come back with the same browser profile. Clearing site data can erase all slots.</p><a href="/blog/vice-city-browser-saves.html">Check storage</a></details>
-<h2>Keep track between missions</h2><p>Open a guide in a new tab if the game is running. Save at a safehouse before leaving this page. The checklist tracks your notes separately from the game.</p><div class="grid"><a target="_blank" rel="noopener" class="card" href="/blog/vice-city-100-percent-checklist.html"><span class="tag">Completion</span><b>Vice City 100% checklist: what to check after the credits</b><span>Track the jobs, races and collectibles that are easy to miss. Use the game’s Stats screen to narrow down a stubborn final percentage.</span></a>
-<a target="_blank" rel="noopener" class="card" href="/blog/vice-city-hidden-packages.html"><span class="tag">Collectibles</span><b>10 Vice City hidden packages for your first armor pickup</b><span>Follow an interactive route through Ocean Beach and Washington Beach. Mark each stop as you go and skip the rooftop jumps.</span></a>
-<a target="_blank" rel="noopener" class="card" href="/blog/vice-city-death-row-walkthrough.html"><span class="tag">Mission guide</span><b>Death Row walkthrough: get Lance out of the scrapyard</b><span>Find where your rescue loses time, plan a clean exit and make the hospital run with a damaged car.</span></a></div><h2>Player help</h2><div class="grid"><a class="card" href="/blog/gta-vice-city-not-loading-fix.html"><img loading="lazy" src="/images/blog/fix-errors.webp" alt=""><span class="tag">Troubleshooting</span><b>Vice City stopped loading. What should you try first?</b><span>Use the last thing you saw on screen to find the problem without risking saved progress.</span></a>
-<a class="card" href="/blog/browser-gamepad-test.html"><span class="tag">Controllers</span><b>Why does my controller work in the menu but not in Vice City?</b><span>Use a live input monitor to separate connection problems, stick drift and browser focus issues.</span></a>
-<a class="card" href="/blog/gta-vice-city-beginners-guide.html"><img loading="lazy" src="/images/blog/beginners-guide.webp" alt=""><span class="tag">First session</span><b>Your first hour in Vice City</b><span>A route from Ocean View to your first reliable save, with practice drills for driving and timed missions.</span></a></div>
+<tr><td>Berjalan / mengemudi</td><td>W A S D atau tombol panah</td></tr>
+<tr><td>Lari / rem tangan</td><td>Shift / Spasi</td></tr>
+<tr><td>Masuk atau keluar kendaraan</td><td>F atau Enter</td></tr>
+<tr><td>Ganti kamera</td><td>V</td></tr>
+<tr><td>Pause</td><td>Escape</td></tr>
+<tr><td>Menu profil Roleplay</td><td>F4</td></tr>
+</tbody></table></div></details>
+<aside><strong>Kredit dan hak</strong><p>OneCity Roleplay dikembangkan oleh DimszStudio. Grand Theft Auto: Vice City, merek dagang, dan aset game terkait adalah hak Rockstar Games / Take-Two Interactive. OneCity adalah proyek independen dan tidak menyatakan memiliki lisensi, afiliasi, atau endorsement resmi dari mereka.</p></aside>
 </main>
-<footer><div class="foot"><strong>© 2026 OneCity</strong><a href="/about.html">Editorial policy</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/dmca.html">Copyright</a></div></footer>
+<footer><div class="foot"><strong>© 2026 DimszStudio · OneCity Roleplay</strong><a href="/about.html">Tentang</a><a href="/contact.html">Kontak</a><a href="/privacy-policy.html">Privasi</a><a href="/terms-of-service.html">Ketentuan</a><a href="/dmca.html">Kredit & hak cipta</a></div></footer>
 </body></html>

@@ -1,52 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google-adsense-account" content="ca-pub-9766125201390520">
-<meta name="google-site-verification" content="eIq_OuJPM_wE4KD1Ogi26hysCxtZZj5sZ2OTbDgO66A">
-<title>Vice City stopped loading. What should you try first? | OneCity</title>
-<meta name="description" content="Use the last thing you saw on screen to find the problem without risking saved progress.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memperbaiki player yang gagal dimuat — OneCity</title>
+<meta name="description" content="Langkah dasar memeriksa koneksi, penyimpanan browser, dan pemuatan OneCity Roleplay.">
 <link rel="canonical" href="https://quenqq.com/blog/gta-vice-city-not-loading-fix.html">
-<meta property="og:title" content="Vice City stopped loading. What should you try first?">
-<meta property="og:description" content="Use the last thing you saw on screen to find the problem without risking saved progress.">
-<meta property="og:image" content="https://quenqq.com/images/blog/fix-errors.webp">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://quenqq.com/blog/gta-vice-city-not-loading-fix.html">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/images/logo.svg">
-<link rel="stylesheet" href="/css/editorial.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","url":"https://quenqq.com/blog/gta-vice-city-not-loading-fix.html","headline":"Vice City stopped loading. What should you try first?","description":"Use the last thing you saw on screen to find the problem without risking saved progress.","image":"https://quenqq.com/images/blog/fix-errors.webp","dateModified":"2026-12-25","author":{"@type":"Organization","name":"OneCity","url":"https://quenqq.com/about.html"}}</script>
-<script defer src="/js/site.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main"><a class="brand" href="/"><img src="/images/logo-wide.webp" alt="OneCity"></a>
-<a href="/">Home</a>
-<a href="/games/quenq-gta-vice-city/">Play</a>
-<a href="/blog/" aria-current="location">Guides</a>
-<a href="/about.html">About</a>
-<a href="/contact.html">Contact</a>
-</nav></header>
-<main id="main">
-<article><a href="/blog/">All guides</a> / <span class="tag">Troubleshooting</span>
-<h1>Vice City stopped loading. What should you try first?</h1><p class="lede">Use the last thing you saw on screen to find the problem without risking saved progress.</p>
-<p class="meta">By <a href="/about.html">OneCity</a> · Updated <time datetime="2026-12-25">25 December 2026</time></p>
-<img src="/images/blog/fix-errors.webp" alt="">
-<p>Start by writing down what the player says. A missing Play button, a download that stops at 84% and a black screen after startup point to three different problems. Clearing browser data is a poor first move because it can erase progress along with downloaded files.</p>
-<h2>There is no Play button</h2><p>Open the <a href="/games/quenq-gta-vice-city/">game page</a> in a normal browser tab. If the guides are visible but the panel stays blank, reload once and look for a blocked script message. When using a browser inside a social app, open the link in your regular browser instead. Keep any tab with unsaved progress open.</p>
-<h2>The percentage stopped moving</h2><p>The loader reads seven chunks at once. In our local Chrome test we deliberately blocked the third file. The old bar stopped at 84% even though the other files had arrived. The percentage alone cannot identify the failed file because the pieces can finish in any order.</p>
-<p>If you see a retry button, check your connection, then retry once. The player checks for cached pieces again. If it stops at the same point, try a different connection and note whether the error changes. On a slow connection, compare the elapsed time with the <a href="/blog/vice-city-download-size.html">download calculator</a> first.</p>
-<h2>The bar finished but the game did not appear</h2><p>Close other game tabs after saving, particularly ones from this site. Leave this tab visible while the engine prepares. If startup fails repeatedly, check whether the browser blocks site storage. A separate profile is useful for a clean test, but it will have its own saves and may download the whole game.</p>
-<h2>The screen goes black or freezes</h2><p>Try a smaller window before entering fullscreen. Close other graphics-heavy applications and restart your browser after saving any work. If the same scene repeatedly freezes, record its name and whether the menu still responds. A repeatable scene failure is more useful to report than a general description of lag.</p>
-<h2>The picture moves but controls or sound are missing</h2><p>Click the game once, then try the keyboard. On a phone, rotate to landscape and expand the player. For a controller, use the <a href="/blog/browser-gamepad-test.html">input monitor</a>. If the menu makes sounds but a radio station or dialogue is silent, check a second sound source before changing device settings. Some audio in this build may be unavailable.</p>
-<aside><strong>Send a reproducible report</strong><p>Include your browser version, device, last visible message and whether Retry changed anything. Never include private browsing history or save databases.</p><a href="/contact.html">Contact OneCity</a></aside>
-<h2>What Retry actually does</h2><p>In our local check we let the third data file fail once and allowed it through on the next attempt. The revised player offered Retry and the engine started after the second request. The loader checks each piece for its expected length before joining the seven pieces. A partial response can fail this check even when your network says it is connected.</p>
-<p>If no progress arrives for about two minutes during startup, the player can offer Retry. Keep the tab visible while you test. A failed cache write alone can still allow startup, but the next visit may need a fresh transfer. If the retry works every time on Wi-Fi and fails consistently on mobile data, report that difference alongside the last percentage.</p>
-<p>Once the scene appears, switch to the <a href="/blog/low-end-pc-browser-gaming.html">frame timing guide</a> for pauses during play. Reloading the player discards unsaved progress.</p>
-<p class="meta">Found a difference in your copy? <a href="/contact.html">Send a correction</a> with your version and the step that changed.</p></article>
-<h2>Read next</h2><div class="grid"><a class="card" href="/blog/browser-gamepad-test.html"><span class="tag">Controllers</span><b>Why does my controller work in the menu but not in Vice City?</b><span>Use a live input monitor to separate connection problems, stick drift and browser focus issues.</span></a>
-<a class="card" href="/blog/vice-city-browser-saves.html"><span class="tag">Save data</span><b>Where did my Vice City save go?</b><span>Check browser storage, find the right profile and test a save without overwriting your last good slot.</span></a></div>
-</main>
-<footer><div class="foot"><strong>© 2026 OneCity</strong><a href="/about.html">Editorial policy</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/dmca.html">Copyright</a></div></footer>
-</body></html>
+<meta property="og:title" content="Memperbaiki player yang gagal dimuat — OneCity"><meta property="og:description" content="Troubleshooting aman untuk browser player OneCity."><meta property="og:image" content="https://quenqq.com/images/og.webp"><meta property="og:type" content="article">
+<link rel="icon" href="/images/logo.svg"><link rel="stylesheet" href="/css/editorial.css">
+</head><body>
+<header><nav aria-label="Navigasi utama"><a class="brand" href="/" aria-label="OneCity Roleplay"><img src="/images/logo.svg" alt=""></a><a href="/">Beranda</a><a href="/games/quenq-gta-vice-city/">Main</a><a href="/blog/" aria-current="page">Panduan</a><a href="/about.html">Tentang</a><a href="/contact.html">Kontak</a></nav></header>
+<main id="main"><article><a href="/blog/">← Panduan Kota</a><p class="tag">BANTUAN PLAYER</p><h1>Kalau player tidak mau terbuka</h1><p class="lede">Coba pemeriksaan sederhana ini sebelum menghapus data situs. Membersihkan storage dapat menghilangkan profil lokal atau save game.</p>
+<ol><li>Pastikan koneksi stabil dan muat ulang halaman sekali.</li><li>Gunakan browser terbaru dengan WebAssembly aktif.</li><li>Pastikan perangkat punya ruang memori/penyimpanan yang cukup untuk memuat aset game.</li><li>Matikan sementara ekstensi pemblokir yang mungkin menggagalkan file player, lalu coba lagi.</li><li>Jika layar tetap kosong, catat browser, perangkat, dan pesan terakhir yang terlihat.</li></ol>
+<h2>Hindari reset sebelum backup</h2><p>Jangan langsung hapus cache atau data situs jika masih ingin mempertahankan progres lokal. Profil OneCity tidak disinkronkan ke server. Lihat <a href="/blog/vice-city-browser-saves.html">panduan penyimpanan</a> atau kirim detail kendala lewat <a href="/contact.html">kontak</a>.</p></article></main>
+<footer><div class="foot"><strong>© 2026 DimszStudio · OneCity Roleplay</strong><a href="/about.html">Tentang</a><a href="/contact.html">Kontak</a><a href="/privacy-policy.html">Privasi</a><a href="/terms-of-service.html">Ketentuan</a><a href="/dmca.html">Kredit & hak cipta</a></div></footer></body></html>

@@ -138,8 +138,16 @@
       transition:opacity .15s ease,transform .15s ease;white-space:nowrap
     }
     #spawn-status.show{opacity:1;transform:translate(-50%,0)}
+    #L h1{color:#67e8f9}
+    .bf{background:linear-gradient(90deg,#22d3ee,#86efac)}
+    #B{background:linear-gradient(120deg,#67e8f9,#22d3ee);color:#06121b}
+    #B:hover{background:#a5f3fc}
+    .touch-control:active,#menu-nav button:active{background:linear-gradient(145deg,#22d3ee,#0891b2)}
+    #spawn-panel h2,#spawn-options button span{color:#67e8f9}
+    #spawn-options button:active{background:linear-gradient(145deg,#164e63,#0e7490)}
+    #rp-hud{z-index:10000}
     #rp-hud{
-      position:fixed;z-index:120;right:14px;top:14px;min-width:190px;
+      position:fixed;z-index:10000;right:14px;top:14px;min-width:190px;
       padding:10px 12px;border-radius:14px;border:1px solid rgba(34,211,238,.38);
       background:linear-gradient(145deg,rgba(8,20,32,.94),rgba(10,10,22,.88));
       box-shadow:0 10px 28px rgba(0,0,0,.38);pointer-events:none;font-family:Arial,sans-serif
