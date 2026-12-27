@@ -262,6 +262,18 @@
       };
       try {
         for (const name of ['GamepadEmulator','idbfs','game']) await load(name);
+        statusText.textContent = 'Loading custom PCJ-600 model…';
+        const modResponse = await fetch('/game-engine/mods/pcj600.dff');
+        if (!modResponse.ok) {
+          throw new Error(`Failed to load PCJ-600 mod: ${modResponse.status}`);
+        }
+        const modData = new Uint8Array(await modResponse.arrayBuffer());
+        window.VCSKY.activeMods.push({
+          filename: 'pcj600.dff',
+          data: modData,
+          size: modData.byteLength
+        });
+        statusText.textContent = 'Loading game files…';
         await window.VCSKY.start();
       } catch (error) { fail(error); }
     }
